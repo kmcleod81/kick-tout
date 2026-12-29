@@ -1,12 +1,10 @@
 import React, { useState, useEffect } from 'react';
 // import { Button, Form } from 'react-bootstrap';
-import { ToastContainer, toast } from 'react-toastify';
+import { toast } from 'react-toastify';
 import { Col, Container } from 'react-bootstrap';
-import CardDeck from 'react-bootstrap/CardDeck';
 import Navigation from '../components/Navigation/Navigation';
 import PostCard from '../components/PostCard/PostCard';
 import EditPostForm from '../components/PostManagement/EditPostForm';
-import 'react-toastify/dist/ReactToastify.css';
 
 import "../App.css";
 import "../components/Navigation/Navigation.css";
@@ -151,8 +149,7 @@ export default function MyPosts() {
       <p>Here you can keep keep track of, update, and delete your postings.</p>
       </div>
       <Container className="mypostBody justify-content-center">
-      <ToastContainer />
-        <CardDeck>
+        <div className='card-deck'>
           {/* if user is editing the selected post (editingPost: true)*/}
           {editingPost && (
             <EditPostForm
@@ -186,7 +183,7 @@ export default function MyPosts() {
                 handleDelete={handleDelete}
               />
             ))}
-        </CardDeck>
+        </div>
       </Container>
       {/* please dont delete, removes white space */}
       <div className="pb-5"></div>

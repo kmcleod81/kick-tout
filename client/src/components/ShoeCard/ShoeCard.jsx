@@ -5,8 +5,6 @@ import { faHeart } from '@fortawesome/free-solid-svg-icons';
 import { faUser } from '@fortawesome/free-solid-svg-icons';
 import API from '../../utils/API';
 import axios from 'axios';
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
 import '../Feed/feed.css';
 
 import pinPic from '../../images/pinTack.png';
@@ -28,7 +26,7 @@ export class ShoeCard extends Component {
             style={{
               height: '200px',
             }}
-            src={this.props.photoSrc}
+            src={this.props.photoSrc || undefined}
           />
           <Card.Body>
             <Card.Title>{this.props.name}</Card.Title>

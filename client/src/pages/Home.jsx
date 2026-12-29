@@ -1,31 +1,15 @@
-import React, { useContext, useEffect } from "react";
-import { Redirect, useHistory } from 'react-router-dom';
+import React, { useContext } from "react";
+import { Navigate } from 'react-router-dom';
 import { AuthContext } from "../AuthContext";
 import "../App.css";
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import { toast } from 'react-toastify';
 import { Container, Row, Col, Figure } from "react-bootstrap";
 import ImgCarousel from '../components/Home/ImgCarousel';
 
 import LoginForm from '../components/Home/LoginForm';
 // import AbsoluteWrapper from '../components/Animation/AbsoluteWrapper';
 
-function Home(props) {
-  const history = useHistory();
-
-  const displayHistoryMessage = () => {
-    if (history.location.state &&
-      history.location.state.hasOwnProperty('message')
-    ) {
-      console.log("saved")
-      toast.success(history.location.state.message);
-    }
-  }
-
-  useEffect(() => {
-    displayHistoryMessage();
-  }, []);
-
+function Home() {
   const { isAuth } = useContext(AuthContext);
 
   // const [secret, setSecret] = useState("");
@@ -40,10 +24,9 @@ function Home(props) {
 
   return (
     
-    isAuth ? <Redirect to='/feed' />
+    isAuth ? <Navigate to='/feed' replace />
       :
       <Container className="signup">
-        <ToastContainer />
         <Row>
           <Col md={{ span: 8, offset: 2 }}>
             <Figure>
@@ -67,7 +50,7 @@ function Home(props) {
           <Container className="signup">
             <Row>
               <Col md={{ span: 8, offset: 2 }}>
-                <LoginForm {...props} />
+                <LoginForm />
               </Col>
             </Row>
           </Container>

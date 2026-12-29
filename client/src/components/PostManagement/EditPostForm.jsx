@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Button, Form, Container } from 'react-bootstrap';
-import { ToastContainer, toast } from 'react-toastify';
 import axios from 'axios';
 import API from '../../utils/API';
 
@@ -11,35 +10,33 @@ export default function EditPostForm(props) {
   return (
     <Form className="editPostForm my-5 px-3 pb-3">
       <img className="mx-auto d-block" src={pinPic} style={{backgroundColor: "transparent", height: "auto", width: "75px", padding: '0'}}></img>
-      <ToastContainer position='top-right' />
       <div className="formRow1">
-      <Form.Group controlId='formGridPostType'>
+      <Form.Group className='mb-3' controlId='formGridPostType'>
         <Form.Label style={{fontWeight: "600"}}>Post Type</Form.Label>
-        <Form.Control
+        <Form.Select
           name='type'
           value={props.type}
-          as='select'
           onChange={props.handleEditOnChange}
         >
           <option>Sell</option>
           <option>Trade</option>
           <option>Trade or Sell</option>
 
-        </Form.Control>
+        </Form.Select>
       </Form.Group>
       </div>
       <div className="formRow2">
-      <Form.Group controlId='formGridImage'>
-        <Form.File
-          style={{fontWeight: "600"}}
-          id='postImageUpload'
-          label='Add Image'
+      <Form.Group className='mb-3' controlId='postImageUpload'>
+        <Form.Label style={{fontWeight: "600"}}>Add Image</Form.Label>
+        <Form.Control
+          type='file'
+          accept='image/*'
           onChange={props.handleImageOnChange}
-        ></Form.File>
+        />
       </Form.Group>
       </div>
       <div className="formRow2">
-      <Form.Group controlId='formGridName'>
+      <Form.Group className='mb-3' controlId='formGridName'>
         <Form.Label style={{fontWeight: "600"}}>Item Name</Form.Label>
         <Form.Control
           as='textarea'
@@ -51,12 +48,11 @@ export default function EditPostForm(props) {
       </Form.Group>
       </div>
       <div className="formRow2">
-      <Form.Group controlId='formGridSize'>
+      <Form.Group className='mb-3' controlId='formGridSize'>
         <Form.Label style={{fontWeight: "600"}}>Size</Form.Label>
-        <Form.Control
+        <Form.Select
           name='size'
           value={props.size}
-          as='select'
           onChange={props.handleEditOnChange}
         >
           <option>4</option>
@@ -84,11 +80,11 @@ export default function EditPostForm(props) {
           <option>15</option>
           <option>15 1/2</option>
           <option>16</option>
-        </Form.Control>
+        </Form.Select>
       </Form.Group>
       </div>
       <div className="formRow2">
-      <Form.Group controlId='formGridBrand'>
+      <Form.Group className='mb-3' controlId='formGridBrand'>
         <Form.Label style={{fontWeight: "600"}}>Brand</Form.Label>
         <Form.Control
           name='brand'
@@ -99,12 +95,11 @@ export default function EditPostForm(props) {
       </Form.Group>
       </div>
       <div className="formRow2">
-      <Form.Group controlId='formGridShoeCondition'>
+      <Form.Group className='mb-3' controlId='formGridShoeCondition'>
         <Form.Label style={{fontWeight: "600"}}>Item Condition</Form.Label>
-        <Form.Control
+        <Form.Select
           name='shoeCondition'
           value={props.shoeCondition}
-          as='select'
           onChange={props.handleEditOnChange}
         >
           <option>Very Poor</option>
@@ -113,11 +108,11 @@ export default function EditPostForm(props) {
           <option>Good</option>
           <option>Very Good</option>
           <option>Excellent</option>
-        </Form.Control>
+        </Form.Select>
       </Form.Group>
       </div>
       <div className="formRow2">
-      <Form.Group>
+      <Form.Group className='mb-3'>
         <Form.Label style={{fontWeight: "600"}}>Value $</Form.Label>
         <Form.Control
           name='value'

@@ -3,7 +3,6 @@ import '../../App.css';
 import API from '../../utils/API';
 import FavCard from './FavCard';
 import axios from 'axios';
-import CardDeck from 'react-bootstrap/CardDeck';
 import SellerProfile from '../../pages/SellerProfile';
 
 export class FavoritesBar extends Component {
@@ -25,7 +24,7 @@ export class FavoritesBar extends Component {
   }
 
   handleViewProfile = (e) => {
-    let id = e.target.dataset.userid;
+    let id = e.currentTarget.dataset.userid;
     console.log(id);
     this.setState({ sellerId: id, viewProfile: true });
   };
@@ -38,7 +37,7 @@ export class FavoritesBar extends Component {
     return (
       <div>
         {!this.state.viewProfile && (
-          <CardDeck className="justify-content-center">
+          <div className='card-deck justify-content-center'>
             {this.state.favorites.map((favorite) => {
               return (
                 <FavCard
@@ -52,7 +51,7 @@ export class FavoritesBar extends Component {
                 />
               );
             })}
-          </CardDeck>
+          </div>
         )}
         {this.state.viewProfile && (
           <SellerProfile

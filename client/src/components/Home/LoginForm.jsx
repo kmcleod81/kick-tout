@@ -1,14 +1,13 @@
 import React, { useState, useContext } from 'react';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../../AuthContext';
 import Form from 'react-bootstrap/Form';
 import Button from 'react-bootstrap/Button';
 import Axios from 'axios';
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import { toast } from 'react-toastify';
 
-const LoginForm = (props) => {
-  const history = useHistory();
+const LoginForm = () => {
+  const navigate = useNavigate();
 
   const { setIsAuth } = useContext(AuthContext);
   const emptyCreds = { emailInput: '', passwordInput: '' };
@@ -33,12 +32,10 @@ const LoginForm = (props) => {
 
   const login = (loginCreds) => {
     Axios.post('/api/auth/login', loginCreds)
-      .then((user) => {
-        // console.log("login response ", user)
+      .then(() => {
+        toast.success('Login Was Successful');
+        // the home page redirects to the feed once the user is logged in
         setIsAuth(true);
-        history.push('/feed', {
-          message: 'Login Was Successful',
-        });
       })
       .catch((err) => {
         console.log(err);
@@ -48,8 +45,7 @@ const LoginForm = (props) => {
 
   return (
     <Form onSubmit={handleFormSubmit}>
-      <ToastContainer />
-      <Form.Group controlId='emailInput'>
+      <Form.Group className='mb-3' controlId='emailInput'>
         <Form.Label>Email address</Form.Label>
         <Form.Control
           name='emailInput'
@@ -59,7 +55,7 @@ const LoginForm = (props) => {
           onChange={handleInputChange}
         />
       </Form.Group>
-      <Form.Group controlId='inputPassword'>
+      <Form.Group className='mb-3' controlId='inputPassword'>
         <Form.Label>Password</Form.Label>
         <Form.Control
           name='passwordInput'
@@ -71,7 +67,6 @@ const LoginForm = (props) => {
       </Form.Group>
       <Button
         className='m-1'
-        variant='primary'
         type='submit'
         variant='dark'
       >
@@ -81,7 +76,7 @@ const LoginForm = (props) => {
         className='m-1'
         onClick={(e) => {
           e.preventDefault();
-          props.history.push('/signup');
+          navigate('/signup');
         }}
         variant='dark'
       >

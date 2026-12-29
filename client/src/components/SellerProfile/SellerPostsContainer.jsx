@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import API from '../../utils/API';
 import SellerPostCard from './SellerPostCard';
-import CardDeck from 'react-bootstrap/CardDeck';
 
 export default function SellerPostsContainer(props) {
   // store the seller's posts
@@ -21,7 +20,7 @@ export default function SellerPostsContainer(props) {
   }, []);
 
   return (
-    <CardDeck className="justify-content-around">
+    <div className='card-deck justify-content-around'>
       {sellerPosts.map((post) => (
         <SellerPostCard
           key={post.id}
@@ -31,6 +30,6 @@ export default function SellerPostsContainer(props) {
           email={props.email}
         />
       ))}
-    </CardDeck>
+    </div>
   );
 }

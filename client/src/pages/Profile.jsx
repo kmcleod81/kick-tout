@@ -17,7 +17,7 @@ function Profile(props) {
       <div className='profileBody'>
         <Navigation />
         <h2 className='profHeader'>Profile Page</h2>
-        <div classname='profilePadding'>
+        <div>
           <Container className='fluid'>
             <Row>
               <Col sm={1}></Col>

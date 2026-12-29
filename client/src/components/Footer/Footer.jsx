@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import { Navbar } from 'react-bootstrap';
+import { Container, Navbar } from 'react-bootstrap';
 import '../Navigation/Navigation.css';
 
 export class Footer extends React.Component {
@@ -7,9 +7,11 @@ export class Footer extends React.Component {
     return (
       <div>
         <Navbar className="footer" sticky="bottom" bg="dark" variant="dark">
-          <Navbar.Brand >
+          <Container fluid>
+          <Navbar.Brand>
             Kick-Tout 2020 ©
           </Navbar.Brand>
+          </Container>
         </Navbar>
       </div>
     );

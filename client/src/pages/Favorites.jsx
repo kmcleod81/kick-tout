@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import Navigation from '../components/Navigation/Navigation';
 import Footer from '../components/Footer/Footer';
 import FavoritesBar from '../components/Feed/FavoritesBar';
-import 'react-toastify/dist/ReactToastify.css';
 import axios from 'axios';
 import API from '../utils/API';
 import '../components/Feed/feed.css';

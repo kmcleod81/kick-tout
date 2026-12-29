@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import { Navbar, Nav, NavDropdown } from 'react-bootstrap';
+import { Container, Navbar, Nav, NavDropdown } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 import LogoutButton from '../LogoutButton';
 
@@ -10,6 +10,7 @@ export class Navigation extends React.Component {
     return (
       <div>
         <Navbar className="navGlow" collapseOnSelect expand="lg" bg="dark" variant="dark">
+          <Container fluid>
           <Navbar.Brand as={Link} to='/'>
             <img
               className='logo'
@@ -37,6 +38,7 @@ export class Navigation extends React.Component {
               <NavDropdown
                 title='My Account'
                 id='basic-nav-dropdown'
+                align='end'
                 className='text-white'
               >
                 <NavDropdown.Item as={Link} to='/profile' id="glow" className='text-dark'>
@@ -44,11 +46,12 @@ export class Navigation extends React.Component {
                 </NavDropdown.Item>
                 <NavDropdown.Divider />
                 <NavDropdown.Item>
-                  <LogoutButton varient='dark' />
+                  <LogoutButton />
                 </NavDropdown.Item>
               </NavDropdown>
             </Nav>
           </Navbar.Collapse>
+          </Container>
         </Navbar>
       </div>
     );

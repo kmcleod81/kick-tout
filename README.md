@@ -25,7 +25,7 @@ An online bonanza where shoe lovers can buy, sell, and trade consignment shoes. 
 - Axios
 - Sequelize ORM
 - Passport js Authentication
-- create-react-app
+- Vite
 - Node.js
   - express
 - Deployed through Railway

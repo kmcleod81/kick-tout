@@ -1,13 +1,13 @@
 import React, { Component } from 'react';
-import { Button, Form, Col } from 'react-bootstrap';
+import { Button, Form, Col, Row } from 'react-bootstrap';
 
 export class EditProfile extends Component {
   render() {
     return (
       <div>
         <Form className='form'>
-          <Form.Row>
-            <Form.Group as={Col} controlId='formGridEmail'>
+          <Row className='gx-2'>
+            <Form.Group className='mb-3' as={Col} controlId='formGridEmail'>
               <Form.Label>First Name</Form.Label>
               <Form.Control
                 name='firstName'
@@ -17,7 +17,7 @@ export class EditProfile extends Component {
               />
             </Form.Group>
 
-            <Form.Group as={Col} controlId='formGridPassword'>
+            <Form.Group className='mb-3' as={Col} controlId='formGridPassword'>
               <Form.Label>Last Name</Form.Label>
               <Form.Control
                 name='lastName'
@@ -26,9 +26,9 @@ export class EditProfile extends Component {
                 onChange={this.props.handleOnChange}
               />
             </Form.Group>
-          </Form.Row>
+          </Row>
 
-          <Form.Group controlId='formGridEmail'>
+          <Form.Group className='mb-3' controlId='formGridEmail'>
             <Form.Label>Contact Email</Form.Label>
             <Form.Control
               name='email'
@@ -38,7 +38,7 @@ export class EditProfile extends Component {
             />
           </Form.Group>
 
-          <Form.Group controlId='formGridAddress1'>
+          <Form.Group className='mb-3' controlId='formGridAddress1'>
             <Form.Label>Location</Form.Label>
             <Form.Control
               name='location'
@@ -49,7 +49,7 @@ export class EditProfile extends Component {
             />
           </Form.Group>
 
-          <Form.Group controlId='exampleForm.ControlTextarea1'>
+          <Form.Group className='mb-3' controlId='exampleForm.ControlTextarea1'>
             <Form.Label>About me</Form.Label>
             <Form.Control
               as='textarea'

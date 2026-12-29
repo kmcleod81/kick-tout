@@ -1,6 +1,6 @@
 {
-  "short_name": "Passport Demo",
-  "name": "React-Sequelize-Passport app using 'local strategy'",
+  "short_name": "Kick-Tout",
+  "name": "Kick-Tout",
   "icons": [
     {
       "src": "favicon.ico",

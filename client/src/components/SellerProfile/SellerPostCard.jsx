@@ -19,7 +19,7 @@ export class SellerPostCard extends Component {
           <Card.Img
             className='cardPhoto'
             variant='top'
-            src={this.props.photoSrc}
+            src={this.props.photoSrc || undefined}
           />
           <Card.Body>
             <Card.Title>{this.props.name}</Card.Title>

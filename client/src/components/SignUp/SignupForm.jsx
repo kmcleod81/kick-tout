@@ -1,13 +1,12 @@
 import React, { useState } from 'react';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import Form from 'react-bootstrap/Form';
 import Button from 'react-bootstrap/Button';
 import Axios from 'axios';
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import { toast } from 'react-toastify';
 
-const Signup = (props) => {
-  const history = useHistory();
+const Signup = () => {
+  const navigate = useNavigate();
 
   const emptyUser = {
     firstNameInput: '',
@@ -88,9 +87,8 @@ const Signup = (props) => {
   const postNewUser = (newUser) => {
     Axios.post('/api/auth/signup', newUser)
       .then(() => {
-        history.push('/', {
-          message: 'Account Successfully Created!',
-        });
+        toast.success('Account Successfully Created!');
+        navigate('/');
       })
       .catch((err) => {
         toast.error(err.response?.data?.message || 'An error occurred');
@@ -99,8 +97,7 @@ const Signup = (props) => {
 
   return (
     <Form onSubmit={handleFormSubmit}>
-      <ToastContainer />
-      <Form.Group controlId='inputFirstName'>
+      <Form.Group className='mb-3' controlId='inputFirstName'>
         <Form.Label className={firstNameColor}>First Name</Form.Label>
         <Form.Control
           name='firstNameInput'
@@ -110,7 +107,7 @@ const Signup = (props) => {
           onChange={handleInputChange}
         />
       </Form.Group>
-      <Form.Group controlId='inputLastName'>
+      <Form.Group className='mb-3' controlId='inputLastName'>
         <Form.Label className={lastNameColor}>Last Name</Form.Label>
         <Form.Control
           name='lastNameInput'
@@ -120,7 +117,7 @@ const Signup = (props) => {
           onChange={handleInputChange}
         />
       </Form.Group>
-      <Form.Group controlId='emailInput'>
+      <Form.Group className='mb-3' controlId='emailInput'>
         <Form.Label className={emailColor}>Email Address</Form.Label>
         <Form.Control
           name='emailInput'
@@ -133,7 +130,7 @@ const Signup = (props) => {
           We'll never share your email with anyone else.
         </Form.Text>
       </Form.Group>
-      <Form.Group controlId='inputPassword'>
+      <Form.Group className='mb-3' controlId='inputPassword'>
         <Form.Label className={passwordColor}>Password</Form.Label>
         <Form.Control
           name='passwordInput'
@@ -144,13 +141,8 @@ const Signup = (props) => {
         />
       </Form.Group>
       <Button
-        variant='primary'
         type='submit'
         variant='dark'
-        onChange={(e) => {
-          e.preventDefault();
-          props.history.push('/');
-        }}
       >
         Submit
       </Button>

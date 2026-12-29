@@ -7,7 +7,6 @@ import Filter from '../Feed/Filter';
 import UserGreeting from '../Feed/UserGreeting';
 import SellerProfile from '../../pages/SellerProfile';
 import pinPic from '../../images/greenPin.png';
-import { ToastContainer, toast } from 'react-toastify';
 
 function FeedWrapper(props) {
   // set a boolean state to control whether a profile is rendered or not
@@ -15,7 +14,7 @@ function FeedWrapper(props) {
   const [sellerId, setSellerId] = useState('');
 
   const getSellerId = (e) => {
-    let id = e.target.dataset.userid;
+    let id = e.currentTarget.dataset.userid;
     setSellerId(id);
     setViewProfile(true);
   };
@@ -26,7 +25,6 @@ function FeedWrapper(props) {
 
   return (
     <>
-      <ToastContainer />
       {!viewProfile && (
         <Row className='mt-3'>
           {/* <Col sm={2}>
@@ -70,7 +68,7 @@ function FeedWrapper(props) {
                   </ul>
                 </Col>
               </div>
-              <CardContainer getSellerId={getSellerId} classNmae='fluid' />
+              <CardContainer getSellerId={getSellerId} />
             </>
           )}
           {viewProfile && (

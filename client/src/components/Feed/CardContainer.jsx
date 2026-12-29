@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { CardDeck, Form, Col, Row, Button } from 'react-bootstrap';
+import { Form, Col, Row, Button } from 'react-bootstrap';
 import ShoeCard from '../ShoeCard/ShoeCard';
 import API from '../../utils/API';
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import { toast } from 'react-toastify';
 import axios from 'axios';
 
 export default function CardContainer(props) {
@@ -60,7 +59,7 @@ export default function CardContainer(props) {
   };
 
   const handleFavorite = (e) => {
-    const postId = e.target.dataset.postid;
+    const postId = e.currentTarget.dataset.postid;
     // console.log(
     //   'User ID: ' + this.currentUserId + 'Post ID: ' + this.props.postId
     // );
@@ -99,21 +98,20 @@ export default function CardContainer(props) {
           </Col>
           <Col md={3}>
             <Button
-              className='mr-2'
-              as='submit'
+              className='me-2'
+              type='submit'
               variant='dark'
-              onClick={handleSearch}
             >
               Search
             </Button>
 
-            <Button as='submit' variant='dark' onClick={handleClearSearch}>
+            <Button variant='dark' onClick={handleClearSearch}>
               Clear
             </Button>
           </Col>
         </Row>
       </Form>
-      <CardDeck className='justify-content-center'>
+      <div className='card-deck justify-content-center'>
         {postState.postsArray.map((post) => (
           <ShoeCard
             key={post.id}
@@ -131,7 +129,7 @@ export default function CardContainer(props) {
             getSellerId={props.getSellerId}
           />
         ))}
-      </CardDeck>
+      </div>
     </div>
   );
 }

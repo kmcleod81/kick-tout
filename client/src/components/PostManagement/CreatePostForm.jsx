@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Button, Form, Col } from 'react-bootstrap';
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import { toast } from 'react-toastify';
 import axios from 'axios';
 import API from '../../utils/API';
 
@@ -14,7 +13,7 @@ export default function CreatePostForm() {
   const [name, setName] = useState('');
   const [size, setSize] = useState('4');
   const [brand, setBrand] = useState('');
-  const [shoeCondition, setShoeCondition] = useState('Very poor');
+  const [shoeCondition, setShoeCondition] = useState('Excellent');
   const [value, setValue] = useState('');
   const [image, setImage] = useState(null);
   const [UserId, setUserId] = useState('');
@@ -116,13 +115,11 @@ export default function CreatePostForm() {
     <div>
       <Col sm={10}>
         <Form className='form'>
-          <ToastContainer position='top-right' />
-          <Form.Group controlId='formGridPostType justify-content-center'>
+          <Form.Group className='mb-3' controlId='formGridPostType'>
             <Form.Label className="mt-3">Post Type</Form.Label>
-            <Form.Control
+            <Form.Select
               name='type'
               value={type}
-              as='select'
               onChange={(e) => {
                 typeOnChange(e);
               }}
@@ -130,20 +127,21 @@ export default function CreatePostForm() {
               <option>Sell</option>
               <option>Trade</option>
               <option>Trade or Sell</option>
-            </Form.Control>
+            </Form.Select>
           </Form.Group>
 
-          <Form.Group controlId='formGridImage'>
-            <Form.File
-              id='postImageUpload'
-              label='Add Image'
+          <Form.Group className='mb-3' controlId='postImageUpload'>
+            <Form.Label>Add Image</Form.Label>
+            <Form.Control
+              type='file'
+              accept='image/*'
               onChange={(e) => {
                 imageOnChange(e);
               }}
-            ></Form.File>
+            />
           </Form.Group>
 
-          <Form.Group controlId='formGridName'>
+          <Form.Group className='mb-3' controlId='formGridName'>
             <Form.Label>Item Name</Form.Label>
             <Form.Control
               as='textarea'
@@ -156,15 +154,14 @@ export default function CreatePostForm() {
             />
           </Form.Group>
 
-          <Form.Group controlId='formGridSize'>
+          <Form.Group className='mb-3' controlId='formGridSize'>
             <Form.Label>Size</Form.Label>
-            <Form.Control
+            <Form.Select
               name='size'
               value={size}
               onChange={(e) => {
                 sizeOnChange(e);
               }}
-              as='select'
             >
               <option>4</option>
               <option>4 1/2</option>
@@ -191,10 +188,10 @@ export default function CreatePostForm() {
               <option>15</option>
               <option>15 1/2</option>
               <option>16</option>
-            </Form.Control>
+            </Form.Select>
           </Form.Group>
 
-          <Form.Group controlId='formGridBrand'>
+          <Form.Group className='mb-3' controlId='formGridBrand'>
             <Form.Label>Brand</Form.Label>
             <Form.Control
               name='brand'
@@ -206,12 +203,11 @@ export default function CreatePostForm() {
             />
           </Form.Group>
 
-          <Form.Group controlId='formGridShoeCondition'>
+          <Form.Group className='mb-3' controlId='formGridShoeCondition'>
             <Form.Label>Item Condition</Form.Label>
-            <Form.Control
+            <Form.Select
               name='shoeCondition'
               value={shoeCondition}
-              as='select'
               onChange={(e) => {
                 conditionOnChange(e);
               }}
@@ -222,10 +218,10 @@ export default function CreatePostForm() {
               <option>Fair</option>
               <option>Poor</option>
               <option>Very Poor</option>
-            </Form.Control>
+            </Form.Select>
           </Form.Group>
 
-          <Form.Group>
+          <Form.Group className='mb-3'>
             <Form.Label>Value $</Form.Label>
             <Form.Control
               name='value'
@@ -239,7 +235,7 @@ export default function CreatePostForm() {
           </Form.Group>
 
           <Button
-            as='submit'
+            type='submit'
             variant='dark'
             onClick={(e) => {
               onFormSubmit(e);

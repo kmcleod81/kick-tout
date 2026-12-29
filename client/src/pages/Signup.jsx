@@ -4,7 +4,7 @@ import SignupForm from "../components/SignUp/SignupForm";
 import { Container, Row, Col, Figure } from "react-bootstrap";
 
 
-function Signup(props) {
+function Signup() {
   return (
     <div>
     <Container className="signup">
@@ -27,7 +27,7 @@ function Signup(props) {
         <Container className="signup">
           <Row>
             <Col md={{ span: 8, offset: 2 }}>
-              <SignupForm {...props} />
+              <SignupForm />
             </Col>
           </Row>
         </Container>

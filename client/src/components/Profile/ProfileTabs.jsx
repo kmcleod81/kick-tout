@@ -2,8 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Tab, Row, Col, Nav, Image, Form } from 'react-bootstrap';
 import API from '../../utils/API';
 import axios from 'axios';
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import { toast } from 'react-toastify';
 import './profile.css';
 
 import EditProfile from './EditProfile';
@@ -105,7 +104,6 @@ export default function ProfileTabs() {
 
   return (
     <div style={style}>
-      <ToastContainer position='top-right' />
       <Tab.Container
         id='uncontrolled-tab-example'
         defaultActiveKey='yourprofile'
@@ -127,15 +125,20 @@ export default function ProfileTabs() {
                 <Image
                   style={imageStyle}
                   className='profilePic'
-                  src={userData.profileImg}
+                  src={userData.profileImg || undefined}
                 />
               </Col>
-              <Form.File
+              <Form.Group
                 className='profileUpload'
-                id='profileImageUpload'
-                label='Update Image'
-                onChange={imageOnChange}
-              ></Form.File>
+                controlId='profileImageUpload'
+              >
+                <Form.Label>Update Image</Form.Label>
+                <Form.Control
+                  type='file'
+                  accept='image/*'
+                  onChange={imageOnChange}
+                />
+              </Form.Group>
             </Nav>
           </Col>
           <Col sm={9}>

@@ -59,7 +59,7 @@ function SellerProfile(props) {
             {profileData.firstName} {profileData.lastName}'s Profile
           </h2>
         </Col>
-        <Col className="float-right" sm={3}>
+        <Col className="float-end" sm={3}>
           <Button variant='dark' onClick={props.handleBackToFeed}>
             Go Back
           </Button>
@@ -81,7 +81,7 @@ function SellerProfile(props) {
           <Col sm={3}>
             <Image
               style={{ width: '100%', height: '100%', backgroundColor:"#fcfba7"}}
-              src={profileData.profileImg}
+              src={profileData.profileImg || undefined}
             />
           </Col>
           <Col sm={9}>
