@@ -8,6 +8,6 @@ export default defineConfig({
     // Sends API requests to the Express server during development
     proxy: { '/api': 'http://localhost:8080' },
   },
-  // server.js serves the app from this folder
-  build: { outDir: 'build' },
+  // Both server.js and Vercel serve the app from this folder
+  build: { outDir: '../public', emptyOutDir: true },
 });

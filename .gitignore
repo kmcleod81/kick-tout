@@ -102,3 +102,9 @@ dist
 
 # TernJS port file
 .tern-port
+
+# The built React app, made by "npm run build"
+/public
+
+# Vercel
+.vercel

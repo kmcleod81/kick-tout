@@ -4,7 +4,7 @@
 
 ## Application Walkthrough
 
-![walkthrough](./client/public/assets/images/walkthrough.gif)
+![walkthrough](./docs/walkthrough.gif)
 
 ## Table of Contents:
 
