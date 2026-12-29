@@ -3,7 +3,6 @@ import { useHistory } from 'react-router-dom';
 import Form from 'react-bootstrap/Form';
 import Button from 'react-bootstrap/Button';
 import Axios from 'axios';
-import API from '../../utils/API';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
@@ -88,16 +87,14 @@ const Signup = (props) => {
 
   const postNewUser = (newUser) => {
     Axios.post('/api/auth/signup', newUser)
-      .then((createdUser) => {
+      .then(() => {
         history.push('/', {
           message: 'Account Successfully Created!',
         });
-        // when a new user is created, a new blank profile is created for them as well
-        API.createProfile(createdUser.data.id).then((res) => {
-          console.log(res.data.message);
-        });
       })
-      .catch((err) => console.log(err));
+      .catch((err) => {
+        toast.error(err.response?.data?.message || 'An error occurred');
+      });
   };
 
   return (

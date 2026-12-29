@@ -1,11 +1,14 @@
-require('dotenv').config();
 const router = require('express').Router();
-const Sequelize = require('sequelize');
+const { Op } = require('sequelize');
 const cloudinary = require('cloudinary').v2;
-
-const { Op } = Sequelize;
 const db = require('../../models');
-const isAuthenticated = require('../../config/middleware/isAuthenticated');
+const { isAuthenticated, isOwner } = require('../../config/middleware/auth');
+const uploadImage = require('../../config/middleware/uploadImage');
+const logError = require('../../config/logError');
+
+// Every route in this file needs a logged in user. Routes that change data, or
+// return private data, also use isOwner to check that :userId is that user.
+router.use(isAuthenticated);
 
 // ----------------------- IMAGE UPLOAD -----------------------
 cloudinary.config({
@@ -14,21 +17,23 @@ cloudinary.config({
   api_secret: process.env.API_SECRET,
 });
 
-const uploadPhoto = (image) => {
-  return new Promise((resolve, reject) => {
-    cloudinary.uploader.upload(image.path, (err, imageResult) => {
-      if (err) {
-        reject(err);
-      } else resolve(imageResult.secure_url);
-    });
+const uploadPhoto = (file) =>
+  new Promise((resolve, reject) => {
+    cloudinary.uploader
+      .upload_stream((err, imageResult) => {
+        if (err) reject(err);
+        else resolve(imageResult.secure_url);
+      })
+      .end(file.buffer);
   });
-};
 
-router.post('/upload/:userId', (req, res) => {
-  console.log(req.files.image);
-  uploadPhoto(req.files.image)
+router.post('/upload/:userId', isOwner, uploadImage, (req, res) => {
+  if (!req.file) {
+    res.status(400).json({ message: 'Invalid image file' });
+    return;
+  }
+  uploadPhoto(req.file)
     .then((image) => {
-      console.log(image);
       db.Profile.update(
         {
           profileImg: image,
@@ -43,13 +48,13 @@ router.post('/upload/:userId', (req, res) => {
           res.status(200).json(image);
         })
         .catch((err) => {
-          console.log(err);
-          res.status(500).json(err);
+          logError(err);
+          res.status(500).json({ message: 'an error occurred' });
         });
     })
     .catch((err) => {
-      console.log(err);
-      res.status(500).json(err);
+      logError(err);
+      res.status(500).json({ message: 'an error occurred' });
     });
 });
 
@@ -63,7 +68,7 @@ router.get('/posts', (req, res) => {
       res.status(200).json(posts);
     })
     .catch((err) => {
-      console.log(err);
+      logError(err);
       res.status(500).json({ message: 'an error occurred' });
     });
 });
@@ -80,7 +85,7 @@ router.get('/posts/by-post/:postId', (req, res) => {
       res.status(200).json(post);
     })
     .catch((err) => {
-      console.log(err);
+      logError(err);
       res.status(500).json('an error occurred');
     });
 });
@@ -97,7 +102,7 @@ router.get('/posts/:userId', (req, res) => {
       res.status(200).json(posts);
     })
     .catch((err) => {
-      console.log(err);
+      logError(err);
       res.status(500).json({ message: 'an error occurred' });
     });
 });
@@ -130,22 +135,21 @@ router.get('/posts/search/:query', (req, res) => {
         brandResults.forEach((result) => {
           resultsArray.push(result);
         });
-        console.log(resultsArray);
         res.status(200).json(resultsArray);
       });
       // res.status(200).json(nameResults);
     })
     .catch((err) => {
-      console.log(err);
+      logError(err);
       res.status(500).json({ message: 'an error occurred' });
     });
 });
 
 // route for adding new sales/trade posts (POST)
 // ----- user's can create new sales/trade/buy posts. will post with the user's id
-router.post('/posts/:userId', (req, res) => {
+router.post('/posts/:userId', isOwner, uploadImage, (req, res) => {
   // if no photo submitted
-  if (req.files.image === undefined) {
+  if (!req.file) {
     // will create new post without an image
     db.Post.create({
       name: req.body.name,
@@ -162,15 +166,14 @@ router.post('/posts/:userId', (req, res) => {
         res.status(200).json(newPost);
       })
       .catch((err) => {
-        console.log(err);
+        logError(err);
         res.status(500).json({ message: 'an error occurred' });
       });
     return;
   }
   // else it'll upload the image to cloud storage and save the post to the db
-  uploadPhoto(req.files.image)
+  uploadPhoto(req.file)
     .then((result) => {
-      console.log(result);
       db.Post.create({
         name: req.body.name,
         content: '',
@@ -186,21 +189,21 @@ router.post('/posts/:userId', (req, res) => {
           res.status(200).json(newPost);
         })
         .catch((err) => {
-          console.log(err);
+          logError(err);
           res.status(500).json('an error occurred');
         });
     })
     .catch((err) => {
-      console.log(err);
-      res.status(500).json(err);
+      logError(err);
+      res.status(500).json({ message: 'an error occurred' });
     });
 });
 
 // route for updated existing posts (PUT)
 // ----- user's can edit their own posts by their user id and post id
-router.put('/posts/:postId/:userId', (req, res) => {
+router.put('/posts/:postId/:userId', isOwner, uploadImage, (req, res) => {
   // if no image change, just update post values in db
-  if (req.files.image === undefined) {
+  if (!req.file) {
     db.Post.update(
       {
         name: req.body.name,
@@ -228,18 +231,18 @@ router.put('/posts/:postId/:userId', (req, res) => {
             res.status(200).json(posts);
           })
           .catch((err) => {
-            console.log(err);
+            logError(err);
             res.status(500).json({ message: 'an error occured' });
           });
       })
       .catch((err) => {
-        console.log(err);
+        logError(err);
         res.status(500).json({ message: 'an error occurred' });
       });
     return;
   }
   // if image was submitted, upload it to cloud, then handle db update
-  uploadPhoto(req.files.image)
+  uploadPhoto(req.file)
     .then((image) => {
       db.Post.update(
         {
@@ -269,25 +272,25 @@ router.put('/posts/:postId/:userId', (req, res) => {
               res.status(200).json(posts);
             })
             .catch((err) => {
-              console.log(err);
+              logError(err);
               res.status(500).json({ message: 'an error occured' });
             });
         })
         .catch((err) => {
-          console.log(err);
+          logError(err);
           res.status(500).json({ message: 'an error occurred' });
         });
     })
     .catch((err) => {
-      console.log(err);
-      res.status(500).json(err);
+      logError(err);
+      res.status(500).json({ message: 'an error occurred' });
     });
 });
 
 // route for deleting existing posts (DELETE)
 // ----- user's can delete posts manually, by user id and post id
 // ----- may also need to be done automatically if item is bought/sold/traded
-router.delete('/posts/:postId/:userId', (req, res) => {
+router.delete('/posts/:postId/:userId', isOwner, (req, res) => {
   db.Post.destroy({
     where: {
       id: req.params.postId,
@@ -304,11 +307,12 @@ router.delete('/posts/:postId/:userId', (req, res) => {
           res.status(200).json(posts);
         })
         .catch((err) => {
+          logError(err);
           res.status(500).json({ message: 'an error occured' });
         });
     })
     .catch((err) => {
-      console.log(err);
+      logError(err);
       res.status(500).json({ message: 'an error occurred' });
     });
 });
@@ -318,7 +322,7 @@ router.delete('/posts/:postId/:userId', (req, res) => {
 // route for getting user's favorited posts by user id (GET)
 // ----- will return the post id from the saved post
 // ----- will use the post id to search the posts table for the post data
-router.get('/favorites/:userId', (req, res) => {
+router.get('/favorites/:userId', isOwner, (req, res) => {
   db.Favorite.findAll({
     where: {
       UserId: req.params.userId,
@@ -345,14 +349,14 @@ router.get('/favorites/:userId', (req, res) => {
       });
     })
     .catch((err) => {
-      console.log(err);
+      logError(err);
       res.status(500).json({ message: 'an error occurred' });
     });
 });
 
 // route for adding to the user's favorited posts (POST)
 // ----- will contain user id and post id
-router.post('/favorites/:postId/:userId', (req, res) => {
+router.post('/favorites/:postId/:userId', isOwner, (req, res) => {
   db.Favorite.create({
     postId: req.params.postId,
     UserId: req.params.userId,
@@ -361,14 +365,14 @@ router.post('/favorites/:postId/:userId', (req, res) => {
       res.status(200).json({ message: 'post saved to favorites' });
     })
     .catch((err) => {
-      console.log(err);
+      logError(err);
       res.status(500).json({ message: 'an error occurred' });
     });
 });
 
 // route for removing favorited posts by user id (DELETE)
 // ----- will remove the selected post that a user has tracked
-router.delete('/favorites/:postId/:userId', (req, res) => {
+router.delete('/favorites/:postId/:userId', isOwner, (req, res) => {
   db.Favorite.destroy({
     where: {
       id: req.params.postId,
@@ -379,7 +383,7 @@ router.delete('/favorites/:postId/:userId', (req, res) => {
       res.status(200).json({ message: 'favorite removed successfully' });
     })
     .catch((err) => {
-      console.log(err);
+      logError(err);
       res.status(500).json({ message: 'an error occurred' });
     });
 });
@@ -388,7 +392,7 @@ router.delete('/favorites/:postId/:userId', (req, res) => {
 
 // route for getting user's collection info by user id (GET)
 // ----- will return all of the collection results for the user by their user id
-router.get('/collections/:userId', (req, res) => {
+router.get('/collections/:userId', isOwner, (req, res) => {
   db.Collection.findAll({
     where: {
       UserId: req.params.userId,
@@ -398,31 +402,14 @@ router.get('/collections/:userId', (req, res) => {
       res.status(200).json(collectionItems);
     })
     .catch((err) => {
-      console.log(err);
+      logError(err);
       res.status(500).json({ message: 'an error occurred' });
-    });
-});
-
-// route for adding a users name to the feed page
-router.get('/users/:id', (req, res) => {
-  db.users
-    .find({
-      where: {
-        id: req.params.id,
-      },
-    })
-    .then((firstName) => {
-      res.status(200).json(firstName);
-    })
-    .catch((err) => {
-      console.log(err);
-      res.status(500).json({ message: 'user not found' });
     });
 });
 
 // route for adding to user's collection by user id (POST)
 // ----- users can add new item's to their collection through a form
-router.post('/collections/:userId', (req, res) => {
+router.post('/collections/:userId', isOwner, (req, res) => {
   db.Collection.create({
     photoSrc: req.body.photoSrc,
     brand: req.body.brand,
@@ -437,7 +424,7 @@ router.post('/collections/:userId', (req, res) => {
         .json({ message: 'item added to collection successfully' });
     })
     .catch((err) => {
-      console.log(err);
+      logError(err);
       res.status(500).json({ message: 'an error occurred' });
     });
 });
@@ -445,7 +432,7 @@ router.post('/collections/:userId', (req, res) => {
 // route for updating user's collection entries by user id and collection id (PUT)
 // ----- users can update info in their collection entries
 // ----- will be done with the collection entry's id
-router.put('/collections/:collectionId/:userId', (req, res) => {
+router.put('/collections/:collectionId/:userId', isOwner, (req, res) => {
   db.Collection.update(
     {
       photoSrc: req.body.photoSrc,
@@ -465,14 +452,14 @@ router.put('/collections/:collectionId/:userId', (req, res) => {
       res.status(200).json({ message: 'collection item updated successfully' });
     })
     .catch((err) => {
-      console.log(err);
+      logError(err);
       res.status(500).json({ message: 'an error occurred' });
     });
 });
 
 // route for deleting item's from user's collection by user id and collection id (DELETE)
 // ----- will delete the selected collection entry by user id and collection id
-router.delete('/collections/:collectionId/:userId', (req, res) => {
+router.delete('/collections/:collectionId/:userId', isOwner, (req, res) => {
   db.Collection.destroy({
     where: {
       id: req.params.collectionId,
@@ -483,7 +470,7 @@ router.delete('/collections/:collectionId/:userId', (req, res) => {
       res.status(200).json({ message: 'collection item deleted successfully' });
     })
     .catch((err) => {
-      console.log(err);
+      logError(err);
       res.status(500).json({ message: 'an error occurred' });
     });
 });
@@ -515,39 +502,19 @@ router.get('/profiles/:userId', (req, res) => {
           });
         })
         .catch((err) => {
-          console.log(err);
+          logError(err);
           res.status(500).json({ message: 'an error occurred' });
         });
     })
     .catch((err) => {
-      console.log(err);
-      res.status(500).json({ message: 'an error occurred' });
-    });
-});
-
-// route for creating user's profile with user id (POST)
-// ----- profile should be created initially when new user is made
-// ----- will contain blank info at first
-router.post('/profiles/:userId', (req, res) => {
-  console.log(req.params.userId);
-  db.Profile.create({
-    bio: '',
-    profileImg: '../assets/images/profile-img.png',
-    location: '',
-    UserId: req.params.userId,
-  })
-    .then(() => {
-      res.status(200).json({ message: 'user profile created' });
-    })
-    .catch((err) => {
-      console.log(err);
+      logError(err);
       res.status(500).json({ message: 'an error occurred' });
     });
 });
 
 // route for updating user's profile by id (PUT)
 // ----- this will be done on the user's bio page through a form
-router.put('/profiles/:userId', (req, res) => {
+router.put('/profiles/:userId', isOwner, (req, res) => {
   db.User.update(
     {
       firstName: req.body.firstName,
@@ -577,13 +544,13 @@ router.put('/profiles/:userId', (req, res) => {
           res.status(200).json({ message: 'user profile updated' });
         })
         .catch((err) => {
-          console.log(err);
+          logError(err);
           res.status(500).json({ message: 'an error occurred' });
         });
     })
     .catch((err) => {
-      console.log(err.errors);
-      if (err.errors[0].message === 'Validation isEmail on email failed') {
+      logError(err);
+      if (err.errors?.[0]?.validatorKey === 'isEmail') {
         res.status(500).json('enter valid email');
       } else {
         res.status(500).json({ message: 'an error occurred' });

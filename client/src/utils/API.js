@@ -1,11 +1,6 @@
 import axios from 'axios';
 
 export default {
-  // path to get user
-  getUser: (id) => {
-    return axios.get(`/api/users/${id}`);
-  },
-
   // path to get posts
   getAllPosts: () => {
     return axios.get('/api/posts');
@@ -84,11 +79,6 @@ export default {
   // path for getting user profile info
   getProfile: (userId) => {
     return axios.get(`/api/profiles/${userId}`);
-  },
-
-  // path for creating new user profile (should be done when a new user is created)
-  createProfile: (userId) => {
-    return axios.post(`/api/profiles/${userId}`);
   },
 
   // path for updating user profile

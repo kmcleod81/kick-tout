@@ -56,8 +56,7 @@ module.exports = function (sequelize, DataTypes) {
   User.addHook('beforeCreate', (user) => {
     user.password = bcrypt.hashSync(
       user.password,
-      bcrypt.genSaltSync(10),
-      null
+      bcrypt.genSaltSync(10)
     );
   });
   return User;

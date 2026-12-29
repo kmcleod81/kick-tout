@@ -39,19 +39,20 @@ passport.use(new LocalStrategy(
       // If none of the above, call the done function
       // and pass the user
       return done(null, dbUser);
-    });
+    }).catch(done);
   }),
 ));
 
-// In order to help keep authentication state across HTTP requests,
-// Sequelize needs to serialize and deserialize the user
-// Just consider this part boilerplate needed to make it all work
+// Only the user's id is kept in the session. The rest is looked up on each
+// request, without the password.
 passport.serializeUser((user, cb) => {
-  cb(null, user);
+  cb(null, user.id);
 });
 
-passport.deserializeUser((obj, cb) => {
-  cb(null, obj);
+passport.deserializeUser((id, cb) => {
+  db.User.findByPk(id, { attributes: { exclude: ['password'] } })
+    .then((user) => cb(null, user || false))
+    .catch(cb);
 });
 
 // Exporting our configured passport

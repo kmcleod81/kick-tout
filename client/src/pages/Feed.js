@@ -17,7 +17,6 @@ import SellerProfile from '../pages/SellerProfile';
 
 import Navigation from '../components/Navigation/Navigation';
 import Footer from '../components/Footer/Footer';
-import { urlencoded } from 'body-parser';
 import pinPic from '../images/greenPin.png';
 
 function Feed(props) {
