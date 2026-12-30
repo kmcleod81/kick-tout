@@ -13,6 +13,9 @@ const settings = {
   // Vercel can run several copies of the server, so each keeps few connections
   // and closes them soon after use.
   pool: { max: 5, min: 0, idle: 5000 },
+  // Ignore capital letters in searches and emails. MySQL does this by default,
+  // but TiDB doesn't. This only affects tables when they are first created.
+  define: { charset: "utf8mb4", collate: "utf8mb4_0900_ai_ci" },
 };
 
 // Hosted databases need an encrypted connection.
