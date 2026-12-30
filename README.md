@@ -28,7 +28,7 @@ An online bonanza where shoe lovers can buy, sell, and trade consignment shoes. 
 - Vite
 - Node.js
   - express
-- Deployed through Railway
+- Deployed through Vercel
 
 ## Usage
 
@@ -44,4 +44,4 @@ The user is able to login and create a profile. Create a shoe post, and search f
 
 ## Link to Page
 
-- https://kick-tout.up.railway.app/
+- https://kick-tout.vercel.app/
