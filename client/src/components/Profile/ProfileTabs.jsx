@@ -1,24 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { Tab, Row, Col, Nav, Image, Form } from 'react-bootstrap';
+import { Tab, Row, Col, Nav, Form } from 'react-bootstrap';
 import API from '../../utils/API';
 import axios from 'axios';
 import { toast } from 'react-toastify';
-import './profile.css';
 
 import EditProfile from './EditProfile';
 import ProfileInfo from './ProfileInfo';
 
 export default function ProfileTabs() {
-  const style = {
-    border: 'black solid 2px',
-  };
-
-  const imageStyle = {
-    borderRadius: '60%',
-    overflow: 'hidden',
-    width: '200px',
-  };
-
   const [userData, setUserData] = useState({
     firstName: '',
     lastName: '',
@@ -103,70 +92,56 @@ export default function ProfileTabs() {
   };
 
   return (
-    <div style={style}>
-      <Tab.Container
-        id='uncontrolled-tab-example'
-        defaultActiveKey='yourprofile'
-      >
-        <Row>
-          <Col sm={3}>
-            <Nav variant='pills' className='flex-column'>
-              <Nav.Item className='profileTab'>
-                <Nav.Link className='tabOne' eventKey='yourprofile'>
-                  Your Profile
-                </Nav.Link>
-              </Nav.Item>
-              <Nav.Item className='editProfileTab'>
-                <Nav.Link className='tabTwo' eventKey='editprofile'>
-                  Edit Profile
-                </Nav.Link>
-              </Nav.Item>
-              <Col xs={6} md={4}>
-                <Image
-                  style={imageStyle}
-                  className='profilePic'
-                  src={userData.profileImg || undefined}
-                />
-              </Col>
-              <Form.Group
-                className='profileUpload'
-                controlId='profileImageUpload'
-              >
-                <Form.Label>Update Image</Form.Label>
-                <Form.Control
-                  type='file'
-                  accept='image/*'
-                  onChange={imageOnChange}
-                />
-              </Form.Group>
-            </Nav>
-          </Col>
-          <Col sm={9}>
-            <Tab.Content>
-              <Tab.Pane eventKey='yourprofile'>
-                <ProfileInfo
-                  firstName={userData.firstName}
-                  lastName={userData.lastName}
-                  email={userData.email}
-                  bio={userData.bio}
-                  location={userData.location}
-                />
-              </Tab.Pane>
-              <Tab.Pane eventKey='editprofile'>
-                <EditProfile
-                  firstName={userData.firstName}
-                  lastName={userData.lastName}
-                  email={userData.email}
-                  bio={userData.bio}
-                  location={userData.location}
-                  handleOnChange={handleOnChange}
-                  handleSubmit={handleSubmit}
-                />
-              </Tab.Pane>
-            </Tab.Content>
-          </Col>
-        </Row>
-      </Tab.Container>
-    </div>
+    <Tab.Container id='profile-tabs' defaultActiveKey='yourprofile'>
+      <Row className='gy-5'>
+        <Col md={4}>
+          <img
+            className='avatar mb-4'
+            alt='Your profile'
+            src={userData.profileImg || undefined}
+          />
+          <Form.Group controlId='profileImageUpload'>
+            <Form.Label>Update Image</Form.Label>
+            <Form.Control type='file' accept='image/*' onChange={imageOnChange} />
+          </Form.Group>
+        </Col>
+        <Col md={{ span: 7, offset: 1 }}>
+          <Nav variant='pills' className='profile-tabs'>
+            <Nav.Item>
+              <Nav.Link as='button' type='button' eventKey='yourprofile'>
+                Your Profile
+              </Nav.Link>
+            </Nav.Item>
+            <Nav.Item>
+              <Nav.Link as='button' type='button' eventKey='editprofile'>
+                Edit Profile
+              </Nav.Link>
+            </Nav.Item>
+          </Nav>
+          <Tab.Content>
+            <Tab.Pane eventKey='yourprofile'>
+              <ProfileInfo
+                firstName={userData.firstName}
+                lastName={userData.lastName}
+                email={userData.email}
+                bio={userData.bio}
+                location={userData.location}
+              />
+            </Tab.Pane>
+            <Tab.Pane eventKey='editprofile'>
+              <EditProfile
+                firstName={userData.firstName}
+                lastName={userData.lastName}
+                email={userData.email}
+                bio={userData.bio}
+                location={userData.location}
+                handleOnChange={handleOnChange}
+                handleSubmit={handleSubmit}
+              />
+            </Tab.Pane>
+          </Tab.Content>
+        </Col>
+      </Row>
+    </Tab.Container>
   );
 }

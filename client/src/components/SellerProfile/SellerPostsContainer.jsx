@@ -1,34 +1,34 @@
-import React, { useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { AuthContext } from '../../AuthContext';
 import API from '../../utils/API';
-import SellerPostCard from './SellerPostCard';
+import ShoeCard from '../ShoeCard/ShoeCard';
 
-export default function SellerPostsContainer(props) {
-  // store the seller's posts
+export default function SellerPostsContainer({ userId, firstName, email }) {
+  const { isAuth } = useContext(AuthContext);
   const [sellerPosts, setSellerPosts] = useState([]);
 
-  // call for seller's posts on mount
   useEffect(() => {
-    console.log(props);
-    API.getPostsByUser(props.userId)
-      .then((posts) => {
-        console.log(posts.data);
-        setSellerPosts(posts.data);
-      })
-      .catch((err) => {
-        console.log(err);
-      });
-  }, []);
+    API.getPostsByUser(userId)
+      .then((posts) => setSellerPosts(posts.data))
+      .catch((err) => console.log(err));
+  }, [userId]);
 
   return (
-    <div className='card-deck justify-content-around'>
+    <div className='shoe-grid'>
       {sellerPosts.map((post) => (
-        <SellerPostCard
-          key={post.id}
-          firstName={props.firstName}
-          name={post.name}
-          photoSrc={post.photoSrc}
-          email={props.email}
-        />
+        <ShoeCard key={post.id} post={post}>
+          {isAuth ? (
+            <a
+              className='text-button'
+              href={`mailto:${email}?subject=${encodeURIComponent(post.name)}`}
+            >
+              Contact {firstName}
+            </a>
+          ) : (
+            <Link className='text-button' to='/'>Log in to contact {firstName}</Link>
+          )}
+        </ShoeCard>
       ))}
     </div>
   );

@@ -1,57 +1,26 @@
-import React, { Component } from 'react';
-import Carousel from 'react-bootstrap/Carousel'
+import React from 'react';
+import Carousel from 'react-bootstrap/Carousel';
 
+const slides = [
+  'Union Air Jordan 1',
+  'Travis Scott Jordan 1 Retro',
+  'Air Jordan 3 Black Cement',
+  'Nike Sacai LDWaffle',
+  'Yeezy Boost 350 V2',
+];
 
-export class ImgCarousel extends Component {
-    render() {
-        return (
-            <div>
-                <Carousel>
-
-                    <Carousel.Item>
-                        <img
-                            className="d-block w-100"
-                            src="../assets/images/slide_1.jpg"
-                            alt="First slide"
-                        />
-                    </Carousel.Item>
-
-                    <Carousel.Item>
-                        <img
-                            className="d-block w-100"
-                            src="../assets/images/slide_2.jpg"
-                            alt="Second slide"
-                        />
-                    </Carousel.Item>
-
-                    <Carousel.Item>
-                        <img
-                            className="d-block w-100"
-                            src="../assets/images/slide_3.jpg"
-                            alt="Third slide"
-                        />
-                    </Carousel.Item>
-
-                    <Carousel.Item>
-                        <img
-                            className="d-block w-100"
-                            src="../assets/images/slide_4.jpg"
-                            alt="Fourth slide"
-                        />
-                    </Carousel.Item>
-
-                    <Carousel.Item>
-                        <img
-                            className="d-block w-100"
-                            src="../assets/images/slide_5.jpg"
-                            alt="Fifth slide"
-                        />
-                    </Carousel.Item>
-
-                </Carousel>
-            </div>
-        )
-    }
+export default function ImgCarousel() {
+  return (
+    <Carousel>
+      {slides.map((name, i) => (
+        <Carousel.Item key={name}>
+          <img
+            className='d-block w-100'
+            src={`/assets/images/slide_${i + 1}.jpg`}
+            alt={name}
+          />
+        </Carousel.Item>
+      ))}
+    </Carousel>
+  );
 }
-
-export default ImgCarousel

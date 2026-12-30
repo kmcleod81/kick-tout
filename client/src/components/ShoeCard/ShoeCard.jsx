@@ -1,120 +1,27 @@
-import React, { Component, useState, useEffect } from 'react';
-import Card from 'react-bootstrap/Card';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faHeart } from '@fortawesome/free-solid-svg-icons';
-import { faUser } from '@fortawesome/free-solid-svg-icons';
-import API from '../../utils/API';
-import axios from 'axios';
-import '../Feed/feed.css';
+import React from 'react';
+import { Card } from 'react-bootstrap';
 
-import pinPic from '../../images/pinTack.png';
+const formatPrice = (value) => {
+  const number = Number(value);
+  return `$${Number.isNaN(number) ? value : number.toLocaleString('en-US')}`;
+};
 
-export class ShoeCard extends Component {
-  constructor(props) {
-    super(props);
-    //this.currentUserId = 0;
-  }
+// A shoe's photo, name and details. Buttons and links go in as children, and
+// photoAction is drawn on top of the photo.
+export default function ShoeCard({ post, photoAction, children }) {
+  const details = [post.brand, post.size && `Size ${post.size}`, post.shoeCondition];
 
-  render() {
-    return (
-      <div>
-        <Card className='shoeCard'>
-          <Card.Text className="mx-auto"><img src={pinPic} style={{backgroundColor: "#fcfba7", height: "auto", width: "75px", padding: '0'}}></img></Card.Text>
-          <Card.Img
-            variant='top'
-            className='cardPhoto'
-            style={{
-              height: '200px',
-            }}
-            src={this.props.photoSrc || undefined}
-          />
-          <Card.Body>
-            <Card.Title>{this.props.name}</Card.Title>
-          </Card.Body>
-          <ul className='list-group list-group-flush'>
-            <li
-              className='list-group-item bg-transparent'
-              style={{
-                borderStyle: 'solid',
-                borderColor: '#6fa8f2',
-                borderWidth: '2.5px, 0px',
-              }}
-            >
-              Brand: {this.props.brand}
-            </li>
-
-            <li
-              className='list-group-item bg-transparent'
-              style={{
-                borderStyle: 'solid',
-                borderColor: '#6fa8f2',
-                borderWidth: '2.5px, 0px',
-              }}
-            >
-              Condition: {this.props.shoeCondition}
-            </li>
-            <li
-              className='list-group-item bg-transparent'
-              style={{
-                borderStyle: 'solid',
-                borderColor: '#6fa8f2',
-                borderWidth: '2.5px, 0px',
-              }}
-            >
-              Size: {this.props.size}
-            </li>
-            <li
-              className='list-group-item bg-transparent'
-              style={{
-                borderStyle: 'solid',
-                borderColor: '#6fa8f2',
-                borderWidth: '2.5px, 0px',
-              }}
-            >
-              Estimated Value: ${this.props.value}
-            </li>
-            <li
-              className='list-group-item list-group-item-action'
-              //Click event to collect the user ID and post ID of Favorited item and push into the Favorites record
-              onClick={this.props.handleFavorite}
-              data-postid={this.props.postId}
-              style={{
-                backgroundColor: '#fcfba7',
-                borderStyle: 'solid',
-                borderColor: '#6fa8f2',
-                borderWidth: '2.5px, 0px',
-                cursor: 'pointer',
-              }}
-            >
-              <FontAwesomeIcon icon={faHeart} /> Favorite
-            </li>
-
-            <li
-              className='list-group-item list-group-item-action'
-              onClick={this.props.getSellerId}
-              data-userid={this.props.userId}
-              style={{
-                backgroundColor: '#fcfba7',
-                borderStyle: 'solid',
-                borderColor: '#6fa8f2',
-                borderWidth: '2.5px, 0px',
-                cursor: 'pointer',
-              }}
-            >
-              <FontAwesomeIcon icon={faUser} /> Seller Profile
-            </li>
-          </ul>
-          {/* <Card.Body style={{ backgroundColor: '#fcfba7' }}>
-            <Card.Link
-              href={`mailto:${this.props.email}? subject=${this.props.name}`}
-            >
-              Contact Poster
-            </Card.Link>
-          </Card.Body> */}
-        </Card>
+  return (
+    <Card as='article' className='shoe'>
+      <div className='shoe-photo'>
+        {post.photoSrc ? <img src={post.photoSrc} alt={post.name} /> : 'No photo'}
       </div>
-    );
-  }
+      {photoAction}
+      <h2 className='shoe-name'>{post.name}</h2>
+      <p className='shoe-detail'>{details.filter(Boolean).join(' · ')}</p>
+      <p className='shoe-price'>{formatPrice(post.value)}</p>
+      {post.type && <p className='shoe-detail'>{post.type}</p>}
+      {children && <div className='shoe-actions'>{children}</div>}
+    </Card>
+  );
 }
-
-export default ShoeCard;

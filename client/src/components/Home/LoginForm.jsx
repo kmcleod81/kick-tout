@@ -66,21 +66,20 @@ const LoginForm = () => {
         />
       </Form.Group>
       <Button
-        className='m-1'
+        className='me-2'
         type='submit'
         variant='dark'
       >
-        Login
+        Log in
       </Button>
       <Button
-        className='m-1'
         onClick={(e) => {
           e.preventDefault();
           navigate('/signup');
         }}
-        variant='dark'
+        variant='outline-dark'
       >
-        Signup
+        Sign up
       </Button>
     </Form>
   );

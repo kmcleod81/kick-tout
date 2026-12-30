@@ -1,5 +1,8 @@
 import React, { useContext, useState, useEffect } from 'react';
-import { Form, Col, Row, Button } from 'react-bootstrap';
+import { Link } from 'react-router-dom';
+import { Form, Button } from 'react-bootstrap';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faHeart } from '@fortawesome/free-solid-svg-icons';
 import ShoeCard from '../ShoeCard/ShoeCard';
 import API from '../../utils/API';
 import { AuthContext } from '../../AuthContext';
@@ -82,60 +85,62 @@ export default function CardContainer(props) {
   };
 
   return (
-    <div>
-      <Form
-        className='form'
-        onSubmit={handleSearch}
-        style={{
-          margin: '0 auto',
-          width: '80%',
-          paddingLeft: '9rem',
-          paddingBottom: '0',
-        }}
-      >
-        <Row className='mt-4'>
-          <Col md={6}>
-            <Form.Control
-              name='search'
-              value={search}
-              type='text'
-              onChange={handleSearchInputChange}
-            />
-          </Col>
-          <Col md={3}>
-            <Button
-              className='me-2'
-              type='submit'
-              variant='dark'
-            >
-              Search
-            </Button>
-
-            <Button variant='dark' onClick={handleClearSearch}>
-              Clear
-            </Button>
-          </Col>
-        </Row>
-      </Form>
-      <div className='card-deck justify-content-center'>
+    <>
+      <div className='page-head'>
+        <div>
+          <h1 className='page-title'>Shoes to buy and trade</h1>
+          {!isAuth && (
+            <p className='page-note'>
+              <Link to='/'>Log in</Link> or <Link to='/signup'>sign up</Link> to
+              save favorites, contact sellers and post your own.
+            </p>
+          )}
+        </div>
+        <Form className='search' role='search' onSubmit={handleSearch}>
+          <Form.Control
+            name='search'
+            value={search}
+            type='text'
+            aria-label='Search by name or brand'
+            placeholder='Search by name or brand'
+            onChange={handleSearchInputChange}
+          />
+          <Button type='submit' variant='dark'>
+            Search
+          </Button>
+          <Button variant='outline-dark' onClick={handleClearSearch}>
+            Clear
+          </Button>
+        </Form>
+      </div>
+      <div className='shoe-grid'>
         {postState.postsArray.map((post) => (
           <ShoeCard
             key={post.id}
-            className='shoeCard'
-            photoSrc={post.photoSrc}
-            name={post.name}
-            brand={post.brand}
-            shoeCondition={post.shoeCondition}
-            content={post.content}
-            size={post.size}
-            value={post.value}
-            userId={post.UserId}
-            postId={post.id}
-            handleFavorite={handleFavorite}
-            getSellerId={props.getSellerId}
-          />
+            post={post}
+            photoAction={
+              <button
+                type='button'
+                className='favorite'
+                aria-label={`Save ${post.name} to favorites`}
+                data-postid={post.id}
+                onClick={handleFavorite}
+              >
+                <FontAwesomeIcon icon={faHeart} />
+              </button>
+            }
+          >
+            <button
+              type='button'
+              className='text-button'
+              data-userid={post.UserId}
+              onClick={props.getSellerId}
+            >
+              View seller
+            </button>
+          </ShoeCard>
         ))}
       </div>
-    </div>
+    </>
   );
 }

@@ -1,194 +1,338 @@
-html,
+/* Kick-Tout's look: white pages, black type, and photos that do the talking.
+   Change these values to restyle the whole site. */
+:root {
+  --ink: #111;
+  --muted: #666;
+  --line: #e4e4e4;
+  --tile: #f5f5f5;
+}
+
 body {
-  color: black;
+  background: #fff;
+  color: var(--ink);
   font-family: 'Montserrat', sans-serif;
-  height: 100%;
-  min-height: 100%;
-  margin: 0;
-  padding: 0;
-  width: 100%;
 }
 
-.App {
-  text-align: center;
-  display: flex;
-  min-height: 100vh;
-  align-items: center;
+a {
+  color: var(--ink);
 }
 
-.signup {
-  padding-top: 20px;
+a:hover {
+  color: var(--muted);
 }
 
-.tout {
-  text-align: center;
+/* ---------- Bootstrap adjustments ---------- */
+.btn {
+  --bs-btn-border-radius: 2px;
+  --bs-btn-padding-x: 1.25rem;
+  --bs-btn-padding-y: 0.6rem;
+  --bs-btn-font-size: 0.9rem;
+  --bs-btn-font-weight: 600;
 }
 
-.profilePic {
-  padding-top: 20px;
-  padding-bottom: 10px;
+.btn-sm {
+  --bs-btn-padding-x: 0.9rem;
+  --bs-btn-padding-y: 0.35rem;
+  --bs-btn-font-size: 0.8rem;
 }
 
-.profileTab {
-  padding-left: 16px;
-  padding-top: 10px;
+.btn-dark {
+  --bs-btn-bg: var(--ink);
+  --bs-btn-border-color: var(--ink);
 }
 
-.editProfileTab {
-  padding-left: 16px;
+.form-control,
+.form-select {
+  border-color: #8a8a8a;
+  border-radius: 2px;
+  padding: 0.6rem 0.75rem;
 }
 
-.form {
-  margin-left: 20px;
-  padding-right: 20px;
-  padding-top: 10px;
-  padding-bottom: 10px;
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink);
 }
 
-.postCard {
-  width: auto;
-  height: auto;
-  margin: 20px;
-  /* align-content: center; */
-  border-color: grey;
-  background-color: #fcfba7;
-  box-shadow: 3px 5px 5px black;
+.form-label {
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
-.favCard {
-  width: auto;
-  height: auto;
-  margin: 20px;
-  border-color: grey;
-  background-color: #fcfba7;
-  box-shadow: 3px 5px 5px black;
-}
-
-.page-header {
-  /* margin-top: 20px;   */
-  text-align: center;
-}
-
-.profHeader {
-  text-align: center;
-  color: white;
-  margin-top: 4rem;
-  margin-bottom: 4rem;
-}
-
-.profileHeader {
-  text-align: center;
-  margin-top: -15px;
-}
-
-p {
-  margin-left: 20px;
-}
-
-.footer {
-  margin-top: 0;
-}
-
-.mypostBody {
-  min-height: 100vh;
-  background-image: url('./images/realCork.jpg');
-  background-position: center center;
-  background-repeat: repeat-y;
-  border: 3px solid #483c32;
-  box-shadow: 0 0 0 11px rgb(180, 130, 90), 0 0 30px rgba(0, 0, 0, 0.8) inset;
-  outline: 2px solid #333;
-  margin-bottom: 70px;
-}
-
-.myFavBgd {
-  margin: 0;
-  height: 100%;
-  min-height: 100%;
-  background-image: url('./images/spiralGraf.jpg');
-  background-repeat: repeat-y;
-  background-position: center center;
-  background-size: cover;
-}
-
-.mypostBgd {
-  margin: 0;
-  height: 100%;
-  min-height: 100%;
-  background-image: url('./images/brickWall.jpg');
-  background-repeat: repeat-y;
-  background-position: center center;
-  background-size: cover;
-}
-
-.postHeaderBgd {
-  background-image: url('./images/silverPlate.png');
-  background-position: center;
-  background-repeat: no-repeat;
-  position: relative;
-  display: inline-block;
-  height: 100%;
-  width: 100%;
-  text-align: center;
-  padding-bottom: 3.4rem;
-  padding-top: 3.4rem;
-}
-
-.favHeaderBgd {
-  background-image: url('./images/goldPlaque.png');
-  background-position: center;
-  background-repeat: no-repeat;
-  position: relative;
-  display: inline-block;
-  height: 100%;
-  width: 100%;
-  text-align: center;
-  padding-bottom: 4.6rem;
-  padding-top: 4.6rem;
-}
-
-.white-background {
-  background-color: white;
-}
-
-.sellerProfForm {
-  margin: 0 auto;
-  width: 60%;
-  background-color: #fcfba7;
-  border-radius: 0.25rem;
-  box-shadow: -3px 1px 5px grey;
-}
-
-.sellerHeaderBgd {
-  background-image: url('./images/yellowPaper.png');
-  background-position: center;
-  background-repeat: no-repeat;
-  position: relative;
-  display: inline-block;
-  height: auto;
-  width: 100%;
-  padding-bottom: 0.5rem;
-}
-
-/* Rows of cards. Bootstrap 5 removed this class, so it is defined here. */
-.card-deck {
+/* ---------- Page layout ---------- */
+.page {
   display: flex;
   flex-direction: column;
+  min-height: 100vh;
 }
 
-.card-deck .card {
-  margin-bottom: 15px;
+.page-main {
+  flex: 1;
+  padding-bottom: 5rem;
+  padding-top: 2.5rem;
 }
 
-@media (min-width: 576px) {
-  .card-deck {
-    flex-flow: row wrap;
-    margin-left: -15px;
-    margin-right: -15px;
+.site-nav {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  padding: 0.75rem 0;
+}
+
+.site-nav .nav-link {
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.site-nav .nav-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.site-nav .dropdown-menu {
+  --bs-dropdown-border-radius: 2px;
+  --bs-dropdown-link-active-bg: var(--ink);
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding: 1.5rem 0;
+}
+
+.page-title {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.page-note {
+  color: var(--muted);
+  margin: 0.5rem 0 0;
+}
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+  justify-content: space-between;
+  margin-bottom: 2.25rem;
+}
+
+.empty {
+  color: var(--muted);
+  padding: 1rem 0 3rem;
+}
+
+.narrow {
+  margin: 0 auto;
+  max-width: 34rem;
+}
+
+/* ---------- Home ---------- */
+.home-title {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  margin-bottom: 1.25rem;
+  text-wrap: balance;
+}
+
+.home-login {
+  border-top: 1px solid var(--line);
+  margin-top: 2.25rem;
+  padding-top: 1.75rem;
+}
+
+.home-login h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.home-photos img {
+  aspect-ratio: 5 / 3;
+  object-fit: cover;
+}
+
+/* ---------- Shoes ---------- */
+.search {
+  align-self: end;
+  display: flex;
+  flex: 0 1 27rem;
+  gap: 0.5rem;
+}
+
+.search .form-control {
+  min-width: 0;
+}
+
+.shoe-grid {
+  display: grid;
+  gap: 2.75rem 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+}
+
+.shoe.card {
+  --bs-card-bg: transparent;
+  --bs-card-border-width: 0;
+  --bs-card-border-radius: 0;
+}
+
+.shoe-photo {
+  align-items: center;
+  aspect-ratio: 5 / 3;
+  background: var(--tile);
+  color: var(--muted);
+  display: flex;
+  font-size: 0.85rem;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.shoe-photo img {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.shoe-name {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0.9rem 0 0.25rem;
+  overflow-wrap: anywhere;
+}
+
+.shoe-detail {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.shoe-price {
+  font-weight: 600;
+  margin: 0.5rem 0 0;
+}
+
+.shoe-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-top: 0.75rem;
+}
+
+.text-button {
+  background: none;
+  border: 0;
+  color: var(--ink);
+  font-size: 0.85rem;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.text-button:hover {
+  color: var(--muted);
+}
+
+.favorite {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+  display: flex;
+  height: 2.5rem;
+  justify-content: center;
+  position: absolute;
+  right: 0.6rem;
+  top: 0.6rem;
+  width: 2.5rem;
+}
+
+.favorite:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+.favorite:focus-visible,
+.text-button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@media (max-width: 575px) {
+  .search {
+    flex-basis: 100%;
   }
 
-  .card-deck .card {
-    margin-bottom: 0;
-    margin-left: 15px;
-    margin-right: 15px;
+  .search .btn {
+    --bs-btn-padding-x: 0.85rem;
   }
+
+  .shoe-grid {
+    gap: 2rem 0.9rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Profiles ---------- */
+.avatar {
+  aspect-ratio: 1;
+  background: var(--tile);
+  border-radius: 50%;
+  object-fit: cover;
+  width: 8rem;
+}
+
+.seller {
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2rem;
+  margin: 1.5rem 0 2.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.seller-text {
+  flex: 1 1 18rem;
+  overflow-wrap: anywhere;
+}
+
+.seller-text p {
+  margin: 0.5rem 0 0;
+}
+
+.facts {
+  margin: 0;
+}
+
+.facts div {
+  border-bottom: 1px solid var(--line);
+  padding: 0.9rem 0;
+}
+
+.facts dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.facts dd {
+  margin: 0.15rem 0 0;
+  min-height: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+.profile-tabs {
+  --bs-nav-link-color: var(--ink);
+  --bs-nav-link-hover-color: var(--muted);
+  --bs-nav-pills-border-radius: 2px;
+  --bs-nav-pills-link-active-bg: var(--ink);
+  margin: 0 0 1rem;
 }

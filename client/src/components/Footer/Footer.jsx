@@ -1,21 +1,10 @@
-import React, { Component } from 'react';
-import { Container, Navbar } from 'react-bootstrap';
-import '../Navigation/Navigation.css';
+import React from 'react';
+import { Container } from 'react-bootstrap';
 
-export class Footer extends React.Component {
-  render() {
-    return (
-      <div>
-        <Navbar className="footer" sticky="bottom" bg="dark" variant="dark">
-          <Container fluid>
-          <Navbar.Brand>
-            Kick-Tout 2020 ©
-          </Navbar.Brand>
-          </Container>
-        </Navbar>
-      </div>
-    );
-  }
+export default function Footer() {
+  return (
+    <footer className='site-footer'>
+      <Container>© {new Date().getFullYear()} Kick-Tout</Container>
+    </footer>
+  );
 }
-
-export default Footer;

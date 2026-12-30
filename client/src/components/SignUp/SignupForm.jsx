@@ -127,7 +127,7 @@ const Signup = () => {
           onChange={handleInputChange}
         />
         <Form.Text className='text-muted'>
-          We'll never share your email with anyone else.
+          Logged in members can see this so they can contact you.
         </Form.Text>
       </Form.Group>
       <Form.Group className='mb-3' controlId='inputPassword'>
@@ -144,7 +144,7 @@ const Signup = () => {
         type='submit'
         variant='dark'
       >
-        Submit
+        Create account
       </Button>
     </Form>
   );

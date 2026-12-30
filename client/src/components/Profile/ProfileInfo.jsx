@@ -1,36 +1,12 @@
-import React, { Component } from 'react';
-import { Form, Col, Row } from 'react-bootstrap';
+import React from 'react';
 
-export class ProfileInfo extends Component {
-  render() {
-    return (
-      <div>
-        <Form className='form mt-4'>
-          <Row className='gx-2'>
-            <Form.Group className='mb-3' as={Col} controlId='formGridEmail'>
-              <Form.Label>First Name: {this.props.firstName}</Form.Label>
-            </Form.Group>
-
-            <Form.Group className='mb-3' as={Col} controlId='formGridPassword'>
-              <Form.Label>Last Name: {this.props.lastName}</Form.Label>
-            </Form.Group>
-          </Row>
-
-          <Form.Group className='mb-3' controlId='formGridEmailAddress'>
-            <Form.Label>Email: {this.props.email}</Form.Label>
-          </Form.Group>
-
-          <Form.Group className='mb-3' controlId='formGridAddress1'>
-            <Form.Label>Location: {this.props.location}</Form.Label>
-          </Form.Group>
-
-          <Form.Group className='mb-3' controlId='exampleForm.ControlTextarea1'>
-            <Form.Label>About Me: {this.props.bio}</Form.Label>
-          </Form.Group>
-        </Form>
-      </div>
-    );
-  }
+export default function ProfileInfo({ firstName, lastName, email, location, bio }) {
+  return (
+    <dl className='facts'>
+      <div><dt>Name</dt><dd>{firstName} {lastName}</dd></div>
+      <div><dt>Email</dt><dd>{email}</dd></div>
+      <div><dt>Location</dt><dd>{location}</dd></div>
+      <div><dt>About me</dt><dd>{bio}</dd></div>
+    </dl>
+  );
 }
-
-export default ProfileInfo;

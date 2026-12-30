@@ -1,67 +1,55 @@
-import React, { Component } from 'react';
-import '../../App.css';
-import API from '../../utils/API';
-import FavCard from './FavCard';
+import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import axios from 'axios';
+import API from '../../utils/API';
+import ShoeCard from '../ShoeCard/ShoeCard';
 import SellerProfile from '../../pages/SellerProfile';
 
-export class FavoritesBar extends Component {
-  constructor(props) {
-    super(props);
-    this.state = {
-      favorites: [],
-      viewProfile: false,
-      sellerId: '',
-    };
-  }
+export default function FavoritesBar() {
+  // null until the favorites have loaded
+  const [favorites, setFavorites] = useState(null);
+  const [sellerId, setSellerId] = useState(null);
 
-  componentDidMount() {
-    axios.get('/api/auth/user_data').then((response) => {
-      API.getFavorites(response.data.id).then((favorites) => {
-        this.setState({ favorites: favorites.data });
-      });
-    });
-  }
+  useEffect(() => {
+    axios
+      .get('/api/auth/user_data')
+      .then((user) => API.getFavorites(user.data.id))
+      .then((response) => setFavorites(response.data))
+      .catch((err) => console.log(err));
+  }, []);
 
-  handleViewProfile = (e) => {
-    let id = e.currentTarget.dataset.userid;
-    console.log(id);
-    this.setState({ sellerId: id, viewProfile: true });
-  };
-
-  handleBackToFavs = () => {
-    this.setState({ viewProfile: false });
-  };
-
-  render() {
+  if (sellerId) {
     return (
-      <div>
-        {!this.state.viewProfile && (
-          <div className='card-deck justify-content-center'>
-            {this.state.favorites.map((favorite) => {
-              return (
-                <FavCard
-                  key={favorite.id}
-                  className='favCard'
-                  name={favorite.name}
-                  id={favorite.id}
-                  userId={favorite.UserId}
-                  photoSrc={favorite.photoSrc}
-                  handleViewProfile={this.handleViewProfile}
-                />
-              );
-            })}
-          </div>
-        )}
-        {this.state.viewProfile && (
-          <SellerProfile
-            sellerId={this.state.sellerId}
-            handleBackToFeed={this.handleBackToFavs}
-          />
-        )}
-      </div>
+      <SellerProfile sellerId={sellerId} handleBackToFeed={() => setSellerId(null)} />
     );
   }
-}
 
-export default FavoritesBar;
+  return (
+    <>
+      <div className='page-head'>
+        <h1 className='page-title'>My Favorites</h1>
+      </div>
+      {favorites?.length === 0 && (
+        <p className='empty'>
+          You haven't saved any shoes yet. <Link to='/feed'>Browse shoes</Link>
+        </p>
+      )}
+      <div className='shoe-grid'>
+        {favorites?.map((post) => (
+          <ShoeCard key={post.id} post={post}>
+            <button
+              type='button'
+              className='text-button'
+              onClick={() => {
+                setSellerId(post.UserId);
+                window.scrollTo(0, 0);
+              }}
+            >
+              View seller
+            </button>
+          </ShoeCard>
+        ))}
+      </div>
+    </>
+  );
+}

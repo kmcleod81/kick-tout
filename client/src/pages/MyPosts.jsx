@@ -1,23 +1,16 @@
 import React, { useState, useEffect } from 'react';
-// import { Button, Form } from 'react-bootstrap';
+import { Link } from 'react-router-dom';
+import { Button } from 'react-bootstrap';
 import { toast } from 'react-toastify';
-import { Col, Container } from 'react-bootstrap';
-import Navigation from '../components/Navigation/Navigation';
-import PostCard from '../components/PostCard/PostCard';
+import Page from '../components/Layout/Page';
+import ShoeCard from '../components/ShoeCard/ShoeCard';
 import EditPostForm from '../components/PostManagement/EditPostForm';
-
-import "../App.css";
-import "../components/Navigation/Navigation.css";
-import Footer from '../components/Footer/Footer';
-
-
 import axios from 'axios';
 import API from '../utils/API';
 
-// import AbsoluteWrapper from '../components/Animation/AbsoluteWrapper';
-
 export default function MyPosts() {
   const [postsArray, setPostsArray] = useState([]);
+  const [loaded, setLoaded] = useState(false);
   const [userId, setUserId] = useState('');
   const [image, setImage] = useState(null);
   const [editingPost, setEditingPost] = useState(false);
@@ -36,6 +29,7 @@ export default function MyPosts() {
       setUserId(response.data.id);
       API.getPostsByUser(response.data.id).then((postData) => {
         setPostsArray(postData.data);
+        setLoaded(true);
       });
     });
   }, []);
@@ -47,7 +41,6 @@ export default function MyPosts() {
     // grab that post's full data
     API.getPostsByPostId(currentPostId)
       .then((post) => {
-        console.log(post);
 
         // set that to the editing state to be passed to the form that generates
         setEditingForm({
@@ -71,7 +64,6 @@ export default function MyPosts() {
   const handleEditSubmit = (e) => {
     e.preventDefault();
     const parsedValue = parseInt(editingForm.value);
-    console.log(parsedValue);
     // check if name and brand are filled out
     if (editingForm.name === '' || editingForm.brand === '') {
       toast.error('Please fill out all of the fields and try again', {
@@ -129,7 +121,6 @@ export default function MyPosts() {
   };
 
   const handleDelete = (e) => {
-    console.log(e.target.dataset.postid);
     const postId = e.target.dataset.postid;
     API.deletePost(postId, userId)
       .then((posts) => {
@@ -141,54 +132,60 @@ export default function MyPosts() {
   };
 
   return (
-    <>
-    <div className="mypostBgd">
-      <Navigation />
-      <div className="postHeaderBgd mt-5 mb-5">
-      <h2 className='page-header'>My Posts</h2>
-      <p>Here you can keep keep track of, update, and delete your postings.</p>
-      </div>
-      <Container className="mypostBody justify-content-center">
-        <div className='card-deck'>
-          {/* if user is editing the selected post (editingPost: true)*/}
-          {editingPost && (
-            <EditPostForm
-              type={editingForm.type}
-              name={editingForm.name}
-              size={editingForm.size}
-              brand={editingForm.brand}
-              shoeCondition={editingForm.shoeCondition}
-              value={editingForm.value}
-              handleEditOnChange={handleEditOnChange}
-              handleImageOnChange={handleImageOnChange}
-              handleEditSubmit={handleEditSubmit}
-              handleCancel={handleCancel}
-            />
+    <Page>
+      {editingPost ? (
+        <>
+          <div className='narrow'>
+            <h1 className='page-title mb-4'>Edit Post</h1>
+          </div>
+          <EditPostForm
+            type={editingForm.type}
+            name={editingForm.name}
+            size={editingForm.size}
+            brand={editingForm.brand}
+            shoeCondition={editingForm.shoeCondition}
+            value={editingForm.value}
+            handleEditOnChange={handleEditOnChange}
+            handleImageOnChange={handleImageOnChange}
+            handleEditSubmit={handleEditSubmit}
+            handleCancel={handleCancel}
+          />
+        </>
+      ) : (
+        <>
+          <div className='page-head'>
+            <h1 className='page-title'>My Posts</h1>
+          </div>
+          {loaded && postsArray.length === 0 && (
+            <p className='empty'>
+              You haven't posted any shoes yet.{' '}
+              <Link to='/create-post'>Add your first post</Link>
+            </p>
           )}
-          {/* if the user is looking at all of their posts (editingPost: false) */}
-          {!editingPost &&
-            postsArray.map((post) => (
-              <PostCard
-                className='editPost'
-                key={post.id}
-                photoSrc={post.photoSrc}
-                name={post.name}
-                shoeCondition={post.shoeCondition}
-                content={post.content}
-                size={post.size}
-                value={post.value}
-                userId={post.UserId}
-                postId={post.id}
-                handleEdit={handleEdit}
-                handleDelete={handleDelete}
-              />
+          <div className='shoe-grid'>
+            {postsArray.map((post) => (
+              <ShoeCard key={post.id} post={post}>
+                <Button
+                  size='sm'
+                  variant='outline-dark'
+                  data-postid={post.id}
+                  onClick={handleEdit}
+                >
+                  Edit
+                </Button>
+                <Button
+                  size='sm'
+                  variant='outline-danger'
+                  data-postid={post.id}
+                  onClick={handleDelete}
+                >
+                  Delete
+                </Button>
+              </ShoeCard>
             ))}
-        </div>
-      </Container>
-      {/* please dont delete, removes white space */}
-      <div className="pb-5"></div>
-      </div>
-      <Footer className="footer"/>
-    </>
+          </div>
+        </>
+      )}
+    </Page>
   );
 }

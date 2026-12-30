@@ -1,10 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Button, Form, Col } from 'react-bootstrap';
+import { Button, Form } from 'react-bootstrap';
 import { toast } from 'react-toastify';
 import axios from 'axios';
 import API from '../../utils/API';
-
-import './postMgmt.css';
 
 export default function CreatePostForm() {
   // had to separate out all of the state items for some reason
@@ -28,7 +26,6 @@ export default function CreatePostForm() {
   const onFormSubmit = async (e) => {
     e.preventDefault();
     const parsedValue = parseInt(value);
-    console.log(parsedValue);
     // check if name and brand are filled out
     if (name === '' || brand === '') {
       toast.error('Please fill out all of the fields and try again', {
@@ -112,139 +109,134 @@ export default function CreatePostForm() {
   };
 
   return (
-    <div>
-      <Col sm={10}>
-        <Form className='form'>
-          <Form.Group className='mb-3' controlId='formGridPostType'>
-            <Form.Label className="mt-3">Post Type</Form.Label>
-            <Form.Select
-              name='type'
-              value={type}
-              onChange={(e) => {
-                typeOnChange(e);
-              }}
-            >
-              <option>Sell</option>
-              <option>Trade</option>
-              <option>Trade or Sell</option>
-            </Form.Select>
-          </Form.Group>
+    <Form>
+      <Form.Group className='mb-3' controlId='formGridPostType'>
+        <Form.Label>Post Type</Form.Label>
+        <Form.Select
+          name='type'
+          value={type}
+          onChange={(e) => {
+            typeOnChange(e);
+          }}
+        >
+          <option>Sell</option>
+          <option>Trade</option>
+          <option>Trade or Sell</option>
+        </Form.Select>
+      </Form.Group>
 
-          <Form.Group className='mb-3' controlId='postImageUpload'>
-            <Form.Label>Add Image</Form.Label>
-            <Form.Control
-              type='file'
-              accept='image/*'
-              onChange={(e) => {
-                imageOnChange(e);
-              }}
-            />
-          </Form.Group>
+      <Form.Group className='mb-3' controlId='postImageUpload'>
+        <Form.Label>Add Image</Form.Label>
+        <Form.Control
+          type='file'
+          accept='image/*'
+          onChange={(e) => {
+            imageOnChange(e);
+          }}
+        />
+      </Form.Group>
 
-          <Form.Group className='mb-3' controlId='formGridName'>
-            <Form.Label>Item Name</Form.Label>
-            <Form.Control
-              as='textarea'
-              name='name'
-              value={name}
-              placeholder='Enter Item Name'
-              onChange={(e) => {
-                nameOnChange(e);
-              }}
-            />
-          </Form.Group>
+      <Form.Group className='mb-3' controlId='formGridName'>
+        <Form.Label>Item Name</Form.Label>
+        <Form.Control
+          name='name'
+          value={name}
+          placeholder='Enter Item Name'
+          onChange={(e) => {
+            nameOnChange(e);
+          }}
+        />
+      </Form.Group>
 
-          <Form.Group className='mb-3' controlId='formGridSize'>
-            <Form.Label>Size</Form.Label>
-            <Form.Select
-              name='size'
-              value={size}
-              onChange={(e) => {
-                sizeOnChange(e);
-              }}
-            >
-              <option>4</option>
-              <option>4 1/2</option>
-              <option>5</option>
-              <option>5 1/2</option>
-              <option>6</option>
-              <option>6 1/2</option>
-              <option>7</option>
-              <option>7 1/2</option>
-              <option>8</option>
-              <option>8 1/2</option>
-              <option>9</option>
-              <option>9 1/2</option>
-              <option>10</option>
-              <option>10 1/2</option>
-              <option>11</option>
-              <option>11 1/2</option>
-              <option>12</option>
-              <option>12 1/2</option>
-              <option>13</option>
-              <option>13 1/2</option>
-              <option>14</option>
-              <option>14 1/2</option>
-              <option>15</option>
-              <option>15 1/2</option>
-              <option>16</option>
-            </Form.Select>
-          </Form.Group>
+      <Form.Group className='mb-3' controlId='formGridSize'>
+        <Form.Label>Size</Form.Label>
+        <Form.Select
+          name='size'
+          value={size}
+          onChange={(e) => {
+            sizeOnChange(e);
+          }}
+        >
+          <option>4</option>
+          <option>4 1/2</option>
+          <option>5</option>
+          <option>5 1/2</option>
+          <option>6</option>
+          <option>6 1/2</option>
+          <option>7</option>
+          <option>7 1/2</option>
+          <option>8</option>
+          <option>8 1/2</option>
+          <option>9</option>
+          <option>9 1/2</option>
+          <option>10</option>
+          <option>10 1/2</option>
+          <option>11</option>
+          <option>11 1/2</option>
+          <option>12</option>
+          <option>12 1/2</option>
+          <option>13</option>
+          <option>13 1/2</option>
+          <option>14</option>
+          <option>14 1/2</option>
+          <option>15</option>
+          <option>15 1/2</option>
+          <option>16</option>
+        </Form.Select>
+      </Form.Group>
 
-          <Form.Group className='mb-3' controlId='formGridBrand'>
-            <Form.Label>Brand</Form.Label>
-            <Form.Control
-              name='brand'
-              value={brand}
-              placeholder='Enter Item Brand'
-              onChange={(e) => {
-                brandOnChange(e);
-              }}
-            />
-          </Form.Group>
+      <Form.Group className='mb-3' controlId='formGridBrand'>
+        <Form.Label>Brand</Form.Label>
+        <Form.Control
+          name='brand'
+          value={brand}
+          placeholder='Enter Item Brand'
+          onChange={(e) => {
+            brandOnChange(e);
+          }}
+        />
+      </Form.Group>
 
-          <Form.Group className='mb-3' controlId='formGridShoeCondition'>
-            <Form.Label>Item Condition</Form.Label>
-            <Form.Select
-              name='shoeCondition'
-              value={shoeCondition}
-              onChange={(e) => {
-                conditionOnChange(e);
-              }}
-            >
-              <option>Excellent</option>
-              <option>Very Good</option>
-              <option>Good</option>
-              <option>Fair</option>
-              <option>Poor</option>
-              <option>Very Poor</option>
-            </Form.Select>
-          </Form.Group>
+      <Form.Group className='mb-3' controlId='formGridShoeCondition'>
+        <Form.Label>Item Condition</Form.Label>
+        <Form.Select
+          name='shoeCondition'
+          value={shoeCondition}
+          onChange={(e) => {
+            conditionOnChange(e);
+          }}
+        >
+          <option>Excellent</option>
+          <option>Very Good</option>
+          <option>Good</option>
+          <option>Fair</option>
+          <option>Poor</option>
+          <option>Very Poor</option>
+        </Form.Select>
+      </Form.Group>
 
-          <Form.Group className='mb-3'>
-            <Form.Label>Value $</Form.Label>
-            <Form.Control
-              name='value'
-              value={value}
-              placeholder='Enter Item Value'
-              onChange={(e) => {
-                valueOnChange(e);
-              }}
-            />
-            <Form.Text>Please enter numbers only</Form.Text>
-          </Form.Group>
+      <Form.Group className='mb-3'>
+        <Form.Label>Value $</Form.Label>
+        <Form.Control
+          name='value'
+          value={value}
+          placeholder='Enter Item Value'
+          onChange={(e) => {
+            valueOnChange(e);
+          }}
+        />
+        <Form.Text>Please enter numbers only</Form.Text>
+      </Form.Group>
 
-          <Button
-            type='submit'
-            variant='dark'
-            onClick={(e) => {
-              onFormSubmit(e);
-            }}
-          >
-            Create new post
-          </Button>
-        </Form>
-      </Col>
-    </div>
+      <Button
+        type='submit'
+        variant='dark'
+        onClick={(e) => {
+          onFormSubmit(e);
+        }}
+      >
+        Create new post
+      </Button>
+    </Form>
   );
 }

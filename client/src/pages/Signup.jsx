@@ -1,40 +1,18 @@
-import React from 'react'
-import "../App.css";
-import SignupForm from "../components/SignUp/SignupForm";
-import { Container, Row, Col, Figure } from "react-bootstrap";
+import React from 'react';
+import { Link } from 'react-router-dom';
+import Page from '../components/Layout/Page';
+import SignupForm from '../components/SignUp/SignupForm';
 
-
-function Signup() {
+export default function Signup() {
   return (
-    <div>
-    <Container className="signup">
-      <Row>
-        <Col md={{ span: 8, offset: 2 }}>
-          <Figure>
-            <Figure.Image
-              className="logo"
-              height={180}
-              alt="logo"
-              src="../assets/images/kick-tout.gif"
-            />
-          </Figure>
-          <Figure.Caption className="tout">
-            tout - attempt to sell something, typically by pestering people in an aggressive or bold manner.
-          </Figure.Caption>
-        </Col>
-      </Row>
-      <Row>
-        <Container className="signup">
-          <Row>
-            <Col md={{ span: 8, offset: 2 }}>
-              <SignupForm />
-            </Col>
-          </Row>
-        </Container>
-      </Row>
-    </Container>
-    </div>
+    <Page>
+      <div className='narrow'>
+        <h1 className='page-title'>Create your account</h1>
+        <p className='page-note mb-4'>
+          Already have one? <Link to='/'>Log in</Link>
+        </p>
+        <SignupForm />
+      </div>
+    </Page>
   );
 }
-
-export default Signup;

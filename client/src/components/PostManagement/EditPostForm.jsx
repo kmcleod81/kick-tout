@@ -1,18 +1,11 @@
-import React, { useState, useEffect } from 'react';
-import { Button, Form, Container } from 'react-bootstrap';
-import axios from 'axios';
-import API from '../../utils/API';
-
-import './postMgmt.css';
-import pinPic from '../../images/greenPin.png';
+import React from 'react';
+import { Button, Form } from 'react-bootstrap';
 
 export default function EditPostForm(props) {
   return (
-    <Form className="editPostForm my-5 px-3 pb-3">
-      <img className="mx-auto d-block" src={pinPic} style={{backgroundColor: "transparent", height: "auto", width: "75px", padding: '0'}}></img>
-      <div className="formRow1">
+    <Form className='narrow'>
       <Form.Group className='mb-3' controlId='formGridPostType'>
-        <Form.Label style={{fontWeight: "600"}}>Post Type</Form.Label>
+        <Form.Label>Post Type</Form.Label>
         <Form.Select
           name='type'
           value={props.type}
@@ -24,32 +17,25 @@ export default function EditPostForm(props) {
 
         </Form.Select>
       </Form.Group>
-      </div>
-      <div className="formRow2">
       <Form.Group className='mb-3' controlId='postImageUpload'>
-        <Form.Label style={{fontWeight: "600"}}>Add Image</Form.Label>
+        <Form.Label>Add Image</Form.Label>
         <Form.Control
           type='file'
           accept='image/*'
           onChange={props.handleImageOnChange}
         />
       </Form.Group>
-      </div>
-      <div className="formRow2">
       <Form.Group className='mb-3' controlId='formGridName'>
-        <Form.Label style={{fontWeight: "600"}}>Item Name</Form.Label>
+        <Form.Label>Item Name</Form.Label>
         <Form.Control
-          as='textarea'
           name='name'
           value={props.name}
           placeholder='Enter Item Name'
           onChange={props.handleEditOnChange}
         />
       </Form.Group>
-      </div>
-      <div className="formRow2">
       <Form.Group className='mb-3' controlId='formGridSize'>
-        <Form.Label style={{fontWeight: "600"}}>Size</Form.Label>
+        <Form.Label>Size</Form.Label>
         <Form.Select
           name='size'
           value={props.size}
@@ -82,10 +68,8 @@ export default function EditPostForm(props) {
           <option>16</option>
         </Form.Select>
       </Form.Group>
-      </div>
-      <div className="formRow2">
       <Form.Group className='mb-3' controlId='formGridBrand'>
-        <Form.Label style={{fontWeight: "600"}}>Brand</Form.Label>
+        <Form.Label>Brand</Form.Label>
         <Form.Control
           name='brand'
           value={props.brand}
@@ -93,10 +77,8 @@ export default function EditPostForm(props) {
           onChange={props.handleEditOnChange}
         />
       </Form.Group>
-      </div>
-      <div className="formRow2">
       <Form.Group className='mb-3' controlId='formGridShoeCondition'>
-        <Form.Label style={{fontWeight: "600"}}>Item Condition</Form.Label>
+        <Form.Label>Item Condition</Form.Label>
         <Form.Select
           name='shoeCondition'
           value={props.shoeCondition}
@@ -110,10 +92,8 @@ export default function EditPostForm(props) {
           <option>Excellent</option>
         </Form.Select>
       </Form.Group>
-      </div>
-      <div className="formRow2">
       <Form.Group className='mb-3'>
-        <Form.Label style={{fontWeight: "600"}}>Value $</Form.Label>
+        <Form.Label>Value $</Form.Label>
         <Form.Control
           name='value'
           value={props.value}
@@ -122,15 +102,12 @@ export default function EditPostForm(props) {
         />
         <Form.Text>Please enter numbers only</Form.Text>
       </Form.Group>
-      </div>
-      <div className="buttonSpacing">
-      <Button className="button" type='submit' variant='dark' onClick={props.handleEditSubmit}>
+      <Button className="me-2" type='submit' variant='dark' onClick={props.handleEditSubmit}>
         Submit edits
       </Button>
-      <Button type='submit' variant='dark' onClick={props.handleCancel}>
+      <Button variant='outline-dark' onClick={props.handleCancel}>
         Cancel changes
       </Button>
-      </div>
     </Form>
   );
 }

@@ -1,67 +1,36 @@
-import React, { useContext } from "react";
+import React, { useContext } from 'react';
 import { Link, Navigate } from 'react-router-dom';
-import { AuthContext } from "../AuthContext";
-import "../App.css";
-import { toast } from 'react-toastify';
-import { Button, Container, Row, Col, Figure } from "react-bootstrap";
+import { Button, Row, Col } from 'react-bootstrap';
+import { AuthContext } from '../AuthContext';
+import Page from '../components/Layout/Page';
 import ImgCarousel from '../components/Home/ImgCarousel';
-
 import LoginForm from '../components/Home/LoginForm';
-// import AbsoluteWrapper from '../components/Animation/AbsoluteWrapper';
 
-function Home() {
+export default function Home() {
   const { isAuth } = useContext(AuthContext);
 
-  // const [secret, setSecret] = useState("");
-
-  // this function is duplicated in the Members page component
-  // consider refactor 
-  // const getSecret = async () => {
-  //   const secretResponse = await Axios.get("/api/secrets");
-  //   console.log(secretResponse.data);
-  //   setSecret(secretResponse.data);
-  // };
+  if (isAuth) return <Navigate to='/feed' replace />;
 
   return (
-    
-    isAuth ? <Navigate to='/feed' replace />
-      :
-      <Container className="signup">
-        <Row>
-          <Col md={{ span: 8, offset: 2 }}>
-            <Figure>
-              <Figure.Image
-                className="logo"
-                height={180}
-                alt="logo"
-                src="../assets/images/kick-tout.gif"
-              />
-            </Figure>
-            <Figure.Caption className="tout">
-              tout - attempt to sell something, typically by pestering people in an aggressive or bold manner.
-              </Figure.Caption>
-            <div className="text-center my-4">
-              <Button as={Link} to="/feed" variant="dark" size="lg" className="text-white">
-                Browse Shoes
-              </Button>
-            </div>
-            <ImgCarousel />
-          </Col>
-        </Row>
-        <Row>
-          <Container className="signup">
-            <Row>
-              <Col md={{ span: 8, offset: 2 }}>
-                <LoginForm />
-              </Col>
-            </Row>
-          </Container>
-        </Row>
-      </Container>
+    <Page>
+      <Row className='gy-5 align-items-center'>
+        <Col lg={5}>
+          <h1 className='home-title'>Buy, sell and trade your kicks.</h1>
+          <p className='page-note mb-4'>
+            Find your next pair, or post the ones you're ready to part with.
+          </p>
+          <Button as={Link} to='/feed' variant='dark'>
+            Browse Shoes
+          </Button>
+          <div className='home-login'>
+            <h2>Log in</h2>
+            <LoginForm />
+          </div>
+        </Col>
+        <Col lg={{ span: 6, offset: 1 }} className='home-photos'>
+          <ImgCarousel />
+        </Col>
+      </Row>
+    </Page>
   );
 }
-
-export default Home;
-
-
-

@@ -5,7 +5,7 @@ export class EditProfile extends Component {
   render() {
     return (
       <div>
-        <Form className='form'>
+        <Form>
           <Row className='gx-2'>
             <Form.Group className='mb-3' as={Col} controlId='formGridEmail'>
               <Form.Label>First Name</Form.Label>
