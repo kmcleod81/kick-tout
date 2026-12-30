@@ -1,8 +1,10 @@
 import React from 'react';
 import Axios from 'axios';
+import { AuthContext } from '../../AuthContext';
 import '../../App.css';
 
 export default class UserGreeting extends React.Component {
+  static contextType = AuthContext;
 
   state = {
     userName: "",
@@ -19,7 +21,9 @@ export default class UserGreeting extends React.Component {
     return (
       <>
         <h2 className='page-header'>
-          Welcome to your Feed Page {this.state.userName}!{' '}
+          {this.context.isAuth
+            ? `Welcome to your Feed Page ${this.state.userName || ''}!`
+            : 'Welcome to Kick-Tout!'}
         </h2>
       </>
     );

@@ -1,11 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import React, { useContext, useState, useEffect } from 'react';
 import { Form, Col, Row, Button } from 'react-bootstrap';
 import ShoeCard from '../ShoeCard/ShoeCard';
 import API from '../../utils/API';
+import { AuthContext } from '../../AuthContext';
 import { toast } from 'react-toastify';
 import axios from 'axios';
 
 export default function CardContainer(props) {
+  const { isAuth } = useContext(AuthContext);
   // set up state for post data to be inserted into from backend
   const [postState, setPostState] = useState({
     // set state as an empty array. this way we can map over the returned data to generate shoe cards
@@ -59,6 +61,10 @@ export default function CardContainer(props) {
   };
 
   const handleFavorite = (e) => {
+    if (!isAuth) {
+      toast.info('Log in or sign up to save favorites');
+      return;
+    }
     const postId = e.currentTarget.dataset.postid;
     // console.log(
     //   'User ID: ' + this.currentUserId + 'Post ID: ' + this.props.postId

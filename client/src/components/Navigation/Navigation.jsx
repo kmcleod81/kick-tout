@@ -1,11 +1,14 @@
 import React, { Component } from 'react';
 import { Container, Navbar, Nav, NavDropdown } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
+import { AuthContext } from '../../AuthContext';
 import LogoutButton from '../LogoutButton';
 
 import './Navigation.css';
 
 export class Navigation extends React.Component {
+  static contextType = AuthContext;
+
   render() {
     return (
       <div>
@@ -26,29 +29,42 @@ export class Navigation extends React.Component {
               <Nav.Link as={Link} to='/feed' id="glow" className='text-white'>
                 Feed
               </Nav.Link>
-              <Nav.Link as={Link} to='/create-post' id="glow" className='text-white'>
-                Add Post
-              </Nav.Link>
-              <Nav.Link as={Link} to='/my-posts' id="glow" className='text-white'>
-                My Posts
-              </Nav.Link>
-              <Nav.Link as={Link} to='/favorites' id="glow" className='text-white'>
-                My Favorites
-              </Nav.Link>
-              <NavDropdown
-                title='My Account'
-                id='basic-nav-dropdown'
-                align='end'
-                className='text-white'
-              >
-                <NavDropdown.Item as={Link} to='/profile' id="glow" className='text-dark'>
-                  Profile
-                </NavDropdown.Item>
-                <NavDropdown.Divider />
-                <NavDropdown.Item>
-                  <LogoutButton />
-                </NavDropdown.Item>
-              </NavDropdown>
+              {this.context.isAuth ? (
+                <>
+                  <Nav.Link as={Link} to='/create-post' id="glow" className='text-white'>
+                    Add Post
+                  </Nav.Link>
+                  <Nav.Link as={Link} to='/my-posts' id="glow" className='text-white'>
+                    My Posts
+                  </Nav.Link>
+                  <Nav.Link as={Link} to='/favorites' id="glow" className='text-white'>
+                    My Favorites
+                  </Nav.Link>
+                  <NavDropdown
+                    title='My Account'
+                    id='basic-nav-dropdown'
+                    align='end'
+                    className='text-white'
+                  >
+                    <NavDropdown.Item as={Link} to='/profile' id="glow" className='text-dark'>
+                      Profile
+                    </NavDropdown.Item>
+                    <NavDropdown.Divider />
+                    <NavDropdown.Item>
+                      <LogoutButton />
+                    </NavDropdown.Item>
+                  </NavDropdown>
+                </>
+              ) : (
+                <>
+                  <Nav.Link as={Link} to='/' id="glow" className='text-white'>
+                    Log In
+                  </Nav.Link>
+                  <Nav.Link as={Link} to='/signup' id="glow" className='text-white'>
+                    Sign Up
+                  </Nav.Link>
+                </>
+              )}
             </Nav>
           </Navbar.Collapse>
           </Container>

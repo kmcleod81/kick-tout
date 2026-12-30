@@ -6,9 +6,14 @@ const { isAuthenticated, isOwner } = require('../../config/middleware/auth');
 const uploadImage = require('../../config/middleware/uploadImage');
 const logError = require('../../config/logError');
 
-// Every route in this file needs a logged in user. Routes that change data, or
-// return private data, also use isOwner to check that :userId is that user.
-router.use(isAuthenticated);
+// Anyone can look at posts and seller profiles. Every other route needs a
+// logged in user. Routes that change data, or return private data, also use
+// isOwner to check that :userId is that user.
+const PUBLIC_PATHS = /^\/(posts|profiles)(\/|$)/;
+router.use((req, res, next) => {
+  if (req.method === 'GET' && PUBLIC_PATHS.test(req.path)) next();
+  else isAuthenticated(req, res, next);
+});
 
 // ----------------------- IMAGE UPLOAD -----------------------
 cloudinary.config({
@@ -109,35 +114,13 @@ router.get('/posts/:userId', (req, res) => {
 
 // route for getting posts by search result, will contain user id (GET)
 // ----- will return all posts that fit the searched criteria and will contain the user id
-// ----- unsure if this will actually be implemented
 router.get('/posts/search/:query', (req, res) => {
-  const resultsArray = [];
-  db.Post.findAll({
-    where: {
-      name: {
-        // allows search parameters to be partial
-        // example: search for 'nike' will return all shoe posts containing the word nike, regardless of the full name
-        [Op.substring]: req.params.query,
-      },
-    },
-  })
-    .then((nameResults) => {
-      nameResults.forEach((result) => {
-        resultsArray.push(result);
-      });
-      db.Post.findAll({
-        where: {
-          brand: {
-            [Op.substring]: req.params.query,
-          },
-        },
-      }).then((brandResults) => {
-        brandResults.forEach((result) => {
-          resultsArray.push(result);
-        });
-        res.status(200).json(resultsArray);
-      });
-      // res.status(200).json(nameResults);
+  // allows search parameters to be partial
+  // example: search for 'nike' will return every post with nike in its name or brand
+  const matches = { [Op.substring]: req.params.query };
+  db.Post.findAll({ where: { [Op.or]: [{ name: matches }, { brand: matches }] } })
+    .then((posts) => {
+      res.status(200).json(posts);
     })
     .catch((err) => {
       logError(err);
@@ -494,7 +477,8 @@ router.get('/profiles/:userId', (req, res) => {
           res.status(200).json({
             firstName: userData.firstName,
             lastName: userData.lastName,
-            email: userData.email,
+            // Only logged in users can see a seller's email
+            email: req.isAuthenticated() ? userData.email : undefined,
             bio: profileData.bio,
             location: profileData.location,
             profileImg: profileData.profileImg,

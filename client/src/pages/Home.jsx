@@ -1,9 +1,9 @@
 import React, { useContext } from "react";
-import { Navigate } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { AuthContext } from "../AuthContext";
 import "../App.css";
 import { toast } from 'react-toastify';
-import { Container, Row, Col, Figure } from "react-bootstrap";
+import { Button, Container, Row, Col, Figure } from "react-bootstrap";
 import ImgCarousel from '../components/Home/ImgCarousel';
 
 import LoginForm from '../components/Home/LoginForm';
@@ -40,9 +40,11 @@ function Home() {
             <Figure.Caption className="tout">
               tout - attempt to sell something, typically by pestering people in an aggressive or bold manner.
               </Figure.Caption>
-            <Figure>
-
-            </Figure>
+            <div className="text-center my-4">
+              <Button as={Link} to="/feed" variant="dark" size="lg" className="text-white">
+                Browse Shoes
+              </Button>
+            </div>
             <ImgCarousel />
           </Col>
         </Row>

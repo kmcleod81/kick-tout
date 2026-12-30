@@ -18,7 +18,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const logout = () => {
-    Axios.get('/api/auth/logout')
+    return Axios.get('/api/auth/logout')
       .then(() => setIsAuth(false))
       .catch((err) => console.log(err));
   };

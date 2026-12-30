@@ -1,5 +1,7 @@
 import React, { Component } from 'react';
 import { Card } from 'react-bootstrap';
+import { Link } from 'react-router-dom';
+import { AuthContext } from '../../AuthContext';
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faUser } from '@fortawesome/free-solid-svg-icons';
@@ -8,6 +10,8 @@ import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
 import pinPic from '../../images/pinTack.png';
 
 export class SellerPostCard extends Component {
+  static contextType = AuthContext;
+
   constructor(props) {
     super(props);
   }
@@ -23,12 +27,19 @@ export class SellerPostCard extends Component {
           />
           <Card.Body>
             <Card.Title>{this.props.name}</Card.Title>
-            <Card.Link
-              href={`mailto:${this.props.email}? subject=${this.props.name}?`}
-            >
-              <FontAwesomeIcon icon={faEnvelope} />{' '}
-              {`Contact ${this.props.firstName}`}
-            </Card.Link>
+            {this.context.isAuth ? (
+              <Card.Link
+                href={`mailto:${this.props.email}?subject=${encodeURIComponent(this.props.name)}`}
+              >
+                <FontAwesomeIcon icon={faEnvelope} />{' '}
+                {`Contact ${this.props.firstName}`}
+              </Card.Link>
+            ) : (
+              <Card.Link as={Link} to='/'>
+                <FontAwesomeIcon icon={faEnvelope} />{' '}
+                {`Log in to contact ${this.props.firstName}`}
+              </Card.Link>
+            )}
           </Card.Body>
         </Card>
       </div>

@@ -28,7 +28,7 @@ function AppRoutes() {
     <Routes>
       <Route path='/' element={<Home />} />
       <Route path='/signup' element={<Signup />} />
-      <Route path='/feed' element={<PrivateRoute><Feed /></PrivateRoute>} />
+      <Route path='/feed' element={<Feed />} />
       <Route path='/profile' element={<PrivateRoute><Profile /></PrivateRoute>} />
       <Route path='/create-post' element={<PrivateRoute><CreatePost /></PrivateRoute>} />
       <Route path='/my-posts' element={<PrivateRoute><MyPosts /></PrivateRoute>} />
